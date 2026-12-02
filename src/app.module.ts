@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { RequestMetricsModule } from './common/request-metrics/request-metrics.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConceptsModule } from './modules/concepts/concepts.module';
@@ -49,6 +50,7 @@ import {
 
 @Module({
   imports: [
+    RequestMetricsModule.forRoot('concepts'),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
