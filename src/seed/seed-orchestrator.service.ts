@@ -4,9 +4,11 @@ import { ICDSeederService } from '../modules/concepts/seeders/icd.seeder';
 import { DictionarySeederService } from '../modules/concepts/seeders/dictionary.seeder';
 import { FacilitySeederService } from '../modules/facilities/seeders/facility.seeder';
 import { DrugSeederService } from '../modules/drugs/seeders/drug.seeder';
+import { CountriesSeederService } from '../modules/countries/seeders/countries.seeder';
 
 export interface SeedAllResult {
   facility: { success: boolean; errors: number };
+  countries: { success: boolean; errors: number };
   loinc: { success: boolean; errors: number };
   icd: { success: boolean; errors: number };
   drug: { success: boolean; errors: number };
@@ -20,6 +22,7 @@ export class SeedOrchestratorService {
 
   constructor(
     private readonly facilitySeeder: FacilitySeederService,
+    private readonly countriesSeeder: CountriesSeederService,
     private readonly loincSeeder: LoincSeederService,
     private readonly icdSeeder: ICDSeederService,
     private readonly drugSeeder: DrugSeederService,
@@ -29,12 +32,27 @@ export class SeedOrchestratorService {
   async seedAll(): Promise<SeedAllResult> {
     const result: SeedAllResult = {
       facility: { success: false, errors: 0 },
+      countries: { success: false, errors: 0 },
       loinc: { success: false, errors: 0 },
       icd: { success: false, errors: 0 },
       drug: { success: false, errors: 0 },
       dictionary: { success: false, errors: 0 },
       totalErrors: 0,
     };
+
+    // 0. Countries + first-level administrative divisions
+    try {
+      this.logger.log('=== STEP 0/6: Seeding countries ===');
+      const countryResult = await this.countriesSeeder.seedCountries();
+      result.countries = {
+        success: countryResult.success,
+        errors: countryResult.success ? 0 : 1,
+      };
+      this.logger.log(`Country seeding ${countryResult.success ? '✓' : '✗'}`);
+    } catch (err: any) {
+      result.countries = { success: false, errors: 1 };
+      this.logger.error(`Country seeding failed: ${err.message}`);
+    }
 
     // 1. Dictionary (local OpenELIS CSV — no network dependency)
     try {
@@ -108,7 +126,13 @@ export class SeedOrchestratorService {
       this.logger.error(`Facility seeding failed: ${err.message}`);
     }
 
-    result.totalErrors = result.facility.errors + result.loinc.errors + result.icd.errors + result.drug.errors + result.dictionary.errors;
+    result.totalErrors =
+      result.facility.errors +
+      result.countries.errors +
+      result.loinc.errors +
+      result.icd.errors +
+      result.drug.errors +
+      result.dictionary.errors;
     return result;
   }
 }

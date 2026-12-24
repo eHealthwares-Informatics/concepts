@@ -126,11 +126,13 @@ export class FacilitiesController {
   @Get('states')
   @ApiOperation({
     summary: 'List all states',
-    description: 'Retrieve all state reference data.',
+    description:
+      'Retrieve state reference data. Optional `country` narrows to one ISO alpha-2 country code (e.g. `?country=NG`).',
   })
+  @ApiQuery({ name: 'country', required: false, description: 'ISO alpha-2 country code (e.g. NG)' })
   @ApiResponse({ status: 200, description: 'Array of states' })
-  async listStates() {
-    return { data: await this.facilitiesService.getStates() };
+  async listStates(@Query('country') country?: string) {
+    return { data: await this.facilitiesService.getStates(country) };
   }
 
   @Get('nearby')

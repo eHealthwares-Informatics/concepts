@@ -2,6 +2,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -20,6 +21,15 @@ export class StateEntity {
   @Column('varchar', { length: 255, default: '' })
   @ApiProperty({ description: 'State name', default: '' })
   name!: string;
+
+  @Index()
+  @Column('varchar', { name: 'country_code', length: 10, nullable: true })
+  @ApiProperty({
+    description: 'ISO 3166-1 alpha-2 country code (e.g. NG)',
+    example: 'NG',
+    nullable: true,
+  })
+  countryCode!: string | null;
 
   @CreateDateColumn()
   @ApiProperty({ description: 'Created timestamp' })
