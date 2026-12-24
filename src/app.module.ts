@@ -4,6 +4,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConceptsModule } from './modules/concepts/concepts.module';
 import { FacilitiesModule } from './modules/facilities/facilities.module';
+import { CountriesModule } from './modules/countries/countries.module';
+import { CountryEntity } from './modules/countries/entities';
 import { ApiExplorerModule } from './modules/api-explorer/api-explorer.module';
 import { SeedModule } from './seed/seed.module';
 import { DrugsModule } from './modules/drugs/drugs.module';
@@ -72,6 +74,7 @@ import {
           ExternalConceptMappingEntity,
           ImportTrackingEntity,
           FacilityEntity,
+          CountryEntity,
           StateEntity,
           WardEntity,
           LgaEntity,
@@ -99,6 +102,7 @@ import {
     }),
     ConceptsModule,
     FacilitiesModule,
+    CountriesModule,
     DrugsModule,
     PharmaciesModule,
     DiagnosticCentersModule,

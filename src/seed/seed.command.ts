@@ -29,11 +29,14 @@ export class SeedCommand extends CommandRunner implements OnApplicationBootstrap
   }
 
   async run(passedParams: string[]): Promise<void> {
-    this.logger.log('=== Starting full seed (dictionary → facility → LOINC → ICD-10 → drugs) ===');
+    this.logger.log(
+      '=== Starting full seed (countries → dictionary → facility → LOINC → ICD-10 → drugs) ===',
+    );
 
     const result = await this.seedOrchestrator.seedAll();
 
     this.logger.log('=== Seed results ===');
+    this.logger.log(`  Countries:   ${result.countries.success ? '✓' : '✗'} (${result.countries.errors} errors)`);
     this.logger.log(`  Facility:    ${result.facility.success ? '✓' : '✗'} (${result.facility.errors} errors)`);
     this.logger.log(`  Dictionary:  ${result.dictionary.success ? '✓' : '✗'} (${result.dictionary.errors} errors)`);
     this.logger.log(`  LOINC:       ${result.loinc.success ? '✓' : '✗'} (${result.loinc.errors} errors)`);

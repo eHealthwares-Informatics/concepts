@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { IsNull, Repository } from 'typeorm';
 import {
   FacilityEntity,
   StateEntity,
@@ -121,8 +121,18 @@ export class FacilitiesService {
     return facility;
   }
 
-  async getStates() {
-    return this.stateRepository.find({ order: { code: 'ASC' } });
+  async getStates(countryCode?: string) {
+    if (!countryCode) {
+      return this.stateRepository.find({ order: { code: 'ASC' } });
+    }
+    const normalized = countryCode.toUpperCase();
+    return this.stateRepository.find({
+      where: [
+        { countryCode: normalized },
+        ...(normalized === 'NG' ? [{ countryCode: IsNull() }] : []),
+      ],
+      order: { code: 'ASC' },
+    });
   }
 
   /**
