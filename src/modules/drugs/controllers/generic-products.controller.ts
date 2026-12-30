@@ -27,6 +27,12 @@ export class GenericProductsController {
     };
   }
 
+  @Get('bulk')
+  @ApiOperation({ summary: 'Lightweight bulk projection for downstream caches' })
+  async bulk() {
+    return { data: await this.genericProductsService.listForCache() };
+  }
+
   @Get('code/:code')
   @ApiOperation({ summary: 'Get generic product by code' })
   async getByCode(@Param('code') code: string) {

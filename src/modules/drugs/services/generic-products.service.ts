@@ -120,6 +120,37 @@ export class GenericProductsService {
     return { data: data.map(toGenericProductType), total };
   }
 
+  // Lightweight bulk projection for downstream caches (rxsoft item/catalog
+  // bootstrap). Keeps the payload small by omitting the pharmaceutics
+  // monograph and nested generic-drug details, which are only needed by the
+  // detail endpoints.
+  async listForCache(): Promise<Array<Record<string, unknown>>> {
+    const rows = await this.genericProductRepository
+      .createQueryBuilder('gp')
+      .leftJoinAndSelect('gp.classifications', 'classification')
+      .where('gp.deleted_at IS NULL')
+      .orderBy('gp.code', 'ASC')
+      .getMany();
+    return rows.map((gp) => ({
+      id: gp.id,
+      code: gp.code,
+      name: gp.name,
+      dosageForm: gp.dosageForm,
+      strength: gp.strength,
+      uomCode: gp.uomCode,
+      emdexCode: gp.emdexCode,
+      atcCode: gp.atcCode,
+      ndfGenericCode: gp.ndfGenericCode,
+      source: gp.source,
+      strengthValue: gp.strengthValue,
+      strengthUnit: gp.strengthUnit,
+      isPrescriptionRequired: gp.isPrescriptionRequired,
+      classifications: (gp.classifications ?? []).map(toDrugClassificationType),
+      createdAt: gp.createdAt.toISOString(),
+      updatedAt: gp.updatedAt.toISOString(),
+    }));
+  }
+
   async get(id: string): Promise<GenericProductType> {
     const item = await this.genericProductRepository.findOne({
       where: { id, deletedAt: IsNull() },
