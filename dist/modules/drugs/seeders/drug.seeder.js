@@ -52,6 +52,26 @@ function buildPharmacologyComponentMap() {
     }
     return output;
 }
+function buildMonographFieldsByCode() {
+    const fields = new Map();
+    for (const drug of generic_drugs_data_1.genericDrugData.drugs) {
+        for (const rawCode of Array.isArray(drug.pharmaceuticsCode) ? drug.pharmaceuticsCode : []) {
+            const code = asNonEmptyString(rawCode);
+            if (!code || fields.has(code))
+                continue;
+            const appendix = Array.isArray(drug.appendixDosages) && drug.appendixDosages.length
+                ? JSON.stringify(drug.appendixDosages)
+                : null;
+            fields.set(code, {
+                generalDrugUse: asNonEmptyString(drug.generalUse),
+                dosage: asNonEmptyString(drug.adultDosage),
+                dosePerAgeRange: asNonEmptyString(drug.pediatricDosage),
+                appendixDosages: appendix,
+            });
+        }
+    }
+    return fields;
+}
 let DrugSeederService = DrugSeederService_1 = class DrugSeederService {
     componentRepository;
     pharmaceuticsRepository;
@@ -76,6 +96,7 @@ let DrugSeederService = DrugSeederService_1 = class DrugSeederService {
                 stats.drugComponents++;
             }
             const componentsByPharmacologyCode = buildPharmacologyComponentMap();
+            const monographFieldsByCode = buildMonographFieldsByCode();
             for (const [rawCode, info] of Object.entries(generic_drugs_data_1.genericDrugData.pharmaceuticsIndex)) {
                 const code = asNonEmptyString(rawCode);
                 if (!code || cache.pharmaceuticsByCode.has(code))
@@ -92,6 +113,7 @@ let DrugSeederService = DrugSeederService_1 = class DrugSeederService {
                     indications: info.indications,
                     contraindications: info.contraindications,
                     mechanismOfAction: info.mechanism,
+                    ...monographFieldsByCode.get(code),
                     drugComponents: componentEntities,
                 });
                 const saved = await this.pharmaceuticsRepository.save(created);
@@ -111,13 +133,7 @@ let DrugSeederService = DrugSeederService_1 = class DrugSeederService {
                 const created = this.genericRepository.create({
                     code,
                     name: drug.name,
-                    therapeuticClass: asNonEmptyString(drug.genericClass),
-                    pharmaceuticalClass: asNonEmptyString(drug.pharmaceuticalClass),
-                    generalUse: drug.generalUse,
-                    adultDosage: drug.adultDosage,
-                    pediatricDosage: drug.pediatricDosage,
                     isPrescriptionRequired: false,
-                    isControlledSubstance: false,
                     pharmaceutics,
                 });
                 const saved = await this.genericRepository.save(created);

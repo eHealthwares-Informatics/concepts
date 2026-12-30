@@ -112,6 +112,28 @@ export class CreateGenericProductDto {
   @IsBoolean()
   isPrescriptionRequired?: boolean;
 
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  source?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  strengthValue?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  strengthUnit?: string;
+
+  @ApiPropertyOptional({ type: [String], description: 'Drug component IDs linked to this product.' })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  componentIds?: string[];
+
 }
 
 export class UpdateGenericProductDto {
@@ -182,5 +204,27 @@ export class UpdateGenericProductDto {
   @IsOptional()
   @IsBoolean()
   isPrescriptionRequired?: boolean;
+
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  source?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  strengthValue?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  strengthUnit?: string;
+
+  @ApiPropertyOptional({ type: [String], description: 'Drug component IDs linked to this product.' })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  componentIds?: string[];
 
 }

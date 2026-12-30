@@ -10,7 +10,7 @@ export declare class PharmaciesController {
             total: number;
         };
     }>;
-    nearbyCoordinates(lat: string, lng: string, radius?: string, limit?: string): Promise<{
+    nearbyCoordinates(lat: string, lng: string, radius?: string, limit?: string, search?: string): Promise<{
         data: {
             id: string;
             premisesId: string;

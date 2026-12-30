@@ -28,7 +28,7 @@ import { ManufacturersService } from './services/manufacturers.service';
 import { DrugClassificationsService } from './services/drug-classifications.service';
 import { ClinicalGuidelinesService } from './services/clinical-guidelines.service';
 import { ClinicalGuidelinesController } from './controllers/clinical-guidelines.controller';
-import { ClinicalGuidelineEntity, GuidelineDrugLineEntity, GuidelineEvidenceEntity } from './entities';
+import { ClinicalGuidelineEntity, GuidelineDrugLineEntity, GuidelineDrugLineMatchEntity, GuidelineEvidenceEntity } from './entities';
 import { DrugSeederService } from './seeders/drug.seeder';
 import { SeedDrugCommand } from './commands/seed-drug.command';
 
@@ -45,6 +45,7 @@ import { SeedDrugCommand } from './commands/seed-drug.command';
       ManufacturerEntity,
       ClinicalGuidelineEntity,
       GuidelineDrugLineEntity,
+      GuidelineDrugLineMatchEntity,
       GuidelineEvidenceEntity,
     ]),
   ],

@@ -17,19 +17,24 @@ const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
 const entities_1 = require("../entities");
+const drug_components_service_1 = require("./drug-components.service");
 function toDrugClassificationType(c) {
     return { id: c.id, code: c.code, type: c.type, name: c.name };
 }
 function toGenericDrugType(entity) {
+    const classifications = entity.classifications ?? [];
     return {
         id: entity.id,
         code: entity.code,
         name: entity.name,
-        genericClass: entity.genericClass,
-        pharmaceuticalClass: entity.pharmaceuticalClass,
-        emdexCode: entity.emdexCode,
+        genericClass: classifications.find((c) => c.type === 'ndf')?.name ?? null,
+        pharmaceuticalClass: classifications.find((c) => c.type === 'emdex_pharmaceutical')?.name ?? null,
+        atcCode: entity.atcCode,
         source: entity.source,
-        classifications: (entity.classifications ?? []).map(toDrugClassificationType),
+        profileType: entity.profileType ?? null,
+        provenanceSource: entity.provenanceSource ?? null,
+        ingredients: (entity.ingredients ?? []).map(drug_components_service_1.toDrugComponentType),
+        classifications: classifications.map(toDrugClassificationType),
         createdAt: entity.createdAt.toISOString(),
         updatedAt: entity.updatedAt.toISOString(),
         deletedAt: entity.deletedAt ? entity.deletedAt.toISOString() : null,
@@ -43,43 +48,54 @@ let GenericDrugsService = class GenericDrugsService {
     async list(query) {
         const qb = this.repo
             .createQueryBuilder('gd')
+            .leftJoin('gd.classifications', 'classification')
             .where('gd.deleted_at IS NULL')
             .orderBy(`gd.${query.sortBy ?? 'name'}`, query.sortOrder === 'desc' ? 'DESC' : 'ASC')
             .skip(query.offset)
             .take(query.limit);
         if (query.search) {
-            qb.andWhere('(gd.code ILIKE :s OR gd.name ILIKE :s OR gd.generic_class ILIKE :s)', {
+            qb.andWhere('(gd.code ILIKE :s OR gd.name ILIKE :s OR classification.name ILIKE :s)', {
                 s: `%${query.search}%`,
-            });
+            }).distinct(true);
         }
         const [data, total] = await qb.getManyAndCount();
-        await this.withClassifications(data);
+        await this.hydrateRelations(data);
         return { data: data.map(toGenericDrugType), total };
     }
     async getByCode(code) {
-        const item = await this.repo.findOne({ where: { code, deletedAt: (0, typeorm_2.IsNull)() }, relations: { classifications: true } });
+        const item = await this.repo.findOne({
+            where: { code, deletedAt: (0, typeorm_2.IsNull)() },
+            relations: { classifications: true, ingredients: true },
+        });
         if (!item)
             throw new common_1.NotFoundException('Generic drug not found');
         return toGenericDrugType(item);
     }
     async get(id) {
-        const item = await this.repo.findOne({ where: { id, deletedAt: (0, typeorm_2.IsNull)() }, relations: { classifications: true } });
+        const item = await this.repo.findOne({
+            where: { id, deletedAt: (0, typeorm_2.IsNull)() },
+            relations: { classifications: true, ingredients: true },
+        });
         if (!item)
             throw new common_1.NotFoundException('Generic drug not found');
         return toGenericDrugType(item);
     }
-    async withClassifications(entities) {
+    async hydrateRelations(entities) {
         if (!entities.length)
             return;
         const ids = entities.map((e) => e.id);
         const rows = await this.repo
             .createQueryBuilder('gd')
             .leftJoinAndSelect('gd.classifications', 'c')
+            .leftJoinAndSelect('gd.ingredients', 'ingredient')
             .where('gd.id IN (:...ids)', { ids })
             .getMany();
-        const byId = new Map(rows.map((r) => [r.id, r.classifications ?? []]));
-        for (const ent of entities)
-            ent.classifications = byId.get(ent.id) ?? [];
+        const byId = new Map(rows.map((r) => [r.id, r]));
+        for (const ent of entities) {
+            const full = byId.get(ent.id);
+            ent.classifications = full?.classifications ?? [];
+            ent.ingredients = full?.ingredients ?? [];
+        }
     }
 };
 exports.GenericDrugsService = GenericDrugsService;

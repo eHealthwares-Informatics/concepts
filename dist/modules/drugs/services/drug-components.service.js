@@ -12,7 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DrugComponentsService = void 0;
+exports.DrugComponentsService = exports.toDrugComponentType = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
@@ -20,10 +20,29 @@ const entities_1 = require("../entities");
 const toDrugComponentType = (entity) => ({
     id: entity.id,
     name: entity.name,
+    unii: entity.unii ?? null,
+    cas: entity.cas ?? null,
+    inchikey: entity.inchikey ?? null,
+    pubchemCid: entity.pubchemCid ?? null,
+    molecularFormula: entity.molecularFormula ?? null,
+    molecularWeight: entity.molecularWeight ?? null,
+    iupacName: entity.iupacName ?? null,
+    canonicalSmiles: entity.canonicalSmiles ?? null,
+    substanceType: entity.substanceType ?? null,
+    synonyms: entity.synonyms ?? null,
+    taxonomy: entity.taxonomy ?? null,
+    provenanceSource: entity.provenanceSource ?? null,
+    provenance: entity.provenance ?? null,
     createdAt: entity.createdAt.toISOString(),
     updatedAt: entity.updatedAt.toISOString(),
     deletedAt: entity.deletedAt ? entity.deletedAt.toISOString() : null,
 });
+exports.toDrugComponentType = toDrugComponentType;
+const DRUG_COMPONENT_NULLABLE_FIELDS = [
+    'unii', 'cas', 'inchikey', 'pubchemCid', 'molecularFormula', 'molecularWeight',
+    'iupacName', 'canonicalSmiles', 'substanceType', 'synonyms', 'taxonomy',
+    'provenanceSource', 'provenance',
+];
 let DrugComponentsService = class DrugComponentsService {
     drugComponentRepository;
     constructor(drugComponentRepository) {
@@ -40,7 +59,7 @@ let DrugComponentsService = class DrugComponentsService {
             qb.andWhere('drug_component.name ILIKE :search', { search: `%${query.search}%` });
         }
         const [data, total] = await qb.getManyAndCount();
-        return { data: data.map(toDrugComponentType), total };
+        return { data: data.map(exports.toDrugComponentType), total };
     }
     async get(id) {
         const item = await this.drugComponentRepository.findOne({
@@ -48,7 +67,7 @@ let DrugComponentsService = class DrugComponentsService {
         });
         if (!item)
             throw new common_1.NotFoundException('Drug component not found');
-        return toDrugComponentType(item);
+        return (0, exports.toDrugComponentType)(item);
     }
     async create(payload) {
         const duplicate = await this.drugComponentRepository.findOne({
@@ -56,9 +75,24 @@ let DrugComponentsService = class DrugComponentsService {
         });
         if (duplicate)
             throw new common_1.BadRequestException('Drug component name already exists');
-        const entity = this.drugComponentRepository.create({ name: payload.name });
+        const entity = this.drugComponentRepository.create({
+            name: payload.name,
+            unii: payload.unii ?? null,
+            cas: payload.cas ?? null,
+            inchikey: payload.inchikey ?? null,
+            pubchemCid: payload.pubchemCid ?? null,
+            molecularFormula: payload.molecularFormula ?? null,
+            molecularWeight: payload.molecularWeight ?? null,
+            iupacName: payload.iupacName ?? null,
+            canonicalSmiles: payload.canonicalSmiles ?? null,
+            substanceType: payload.substanceType ?? null,
+            synonyms: payload.synonyms ?? null,
+            taxonomy: payload.taxonomy ?? null,
+            provenanceSource: payload.provenanceSource ?? null,
+            provenance: payload.provenance ?? null,
+        });
         const saved = await this.drugComponentRepository.save(entity);
-        return toDrugComponentType(saved);
+        return (0, exports.toDrugComponentType)(saved);
     }
     async update(id, payload) {
         const item = await this.drugComponentRepository.findOne({
@@ -74,8 +108,13 @@ let DrugComponentsService = class DrugComponentsService {
                 throw new common_1.BadRequestException('Drug component name already exists');
             item.name = payload.name;
         }
+        for (const field of DRUG_COMPONENT_NULLABLE_FIELDS) {
+            if (payload[field] !== undefined) {
+                item[field] = payload[field] ?? null;
+            }
+        }
         const saved = await this.drugComponentRepository.save(item);
-        return toDrugComponentType(saved);
+        return (0, exports.toDrugComponentType)(saved);
     }
     async remove(id) {
         const result = await this.drugComponentRepository.softDelete({ id });

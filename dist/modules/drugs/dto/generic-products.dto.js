@@ -70,20 +70,20 @@ class CreateGenericProductDto {
     code;
     name;
     pharmaceuticsId;
-    therapeuticClass;
-    pharmaceuticalClass;
+    classificationCodes;
+    classificationIds;
     dosageForm;
     strength;
-    generalUse;
-    adultDosage;
-    pediatricDosage;
-    appendixDosages;
+    uomCode;
     emdexCode;
     formulationId;
     dosageFormId;
     manufacturerId;
     isPrescriptionRequired;
-    isControlledSubstance;
+    source;
+    strengthValue;
+    strengthUnit;
+    componentIds;
 }
 exports.CreateGenericProductDto = CreateGenericProductDto;
 __decorate([
@@ -106,17 +106,19 @@ __decorate([
     __metadata("design:type", String)
 ], CreateGenericProductDto.prototype, "pharmaceuticsId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'Drug classification codes to associate with this GP.' }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], CreateGenericProductDto.prototype, "therapeuticClass", void 0);
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreateGenericProductDto.prototype, "classificationCodes", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'Drug classification entity IDs to associate with this GP.' }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], CreateGenericProductDto.prototype, "pharmaceuticalClass", void 0);
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreateGenericProductDto.prototype, "classificationIds", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -130,29 +132,11 @@ __decorate([
     __metadata("design:type", String)
 ], CreateGenericProductDto.prototype, "strength", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Base UOM business code inherited by commercial items created from this GP.' }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], CreateGenericProductDto.prototype, "generalUse", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], CreateGenericProductDto.prototype, "adultDosage", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], CreateGenericProductDto.prototype, "pediatricDosage", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], CreateGenericProductDto.prototype, "appendixDosages", void 0);
+], CreateGenericProductDto.prototype, "uomCode", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -184,29 +168,48 @@ __decorate([
     __metadata("design:type", Boolean)
 ], CreateGenericProductDto.prototype, "isPrescriptionRequired", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ default: false }),
+    (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsBoolean)(),
-    __metadata("design:type", Boolean)
-], CreateGenericProductDto.prototype, "isControlledSubstance", void 0);
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateGenericProductDto.prototype, "source", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateGenericProductDto.prototype, "strengthValue", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateGenericProductDto.prototype, "strengthUnit", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'Drug component IDs linked to this product.' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreateGenericProductDto.prototype, "componentIds", void 0);
 class UpdateGenericProductDto {
     code;
     name;
     pharmaceuticsId;
-    therapeuticClass;
-    pharmaceuticalClass;
+    classificationCodes;
+    classificationIds;
     dosageForm;
     strength;
-    generalUse;
-    adultDosage;
-    pediatricDosage;
-    appendixDosages;
+    uomCode;
     emdexCode;
     formulationId;
     dosageFormId;
     manufacturerId;
     isPrescriptionRequired;
-    isControlledSubstance;
+    source;
+    strengthValue;
+    strengthUnit;
+    componentIds;
 }
 exports.UpdateGenericProductDto = UpdateGenericProductDto;
 __decorate([
@@ -229,17 +232,19 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateGenericProductDto.prototype, "pharmaceuticsId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'Replace the GP classification links by classification code.' }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateGenericProductDto.prototype, "therapeuticClass", void 0);
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], UpdateGenericProductDto.prototype, "classificationCodes", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'Replace GP classifications by entity ID.' }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateGenericProductDto.prototype, "pharmaceuticalClass", void 0);
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], UpdateGenericProductDto.prototype, "classificationIds", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -253,29 +258,11 @@ __decorate([
     __metadata("design:type", String)
 ], UpdateGenericProductDto.prototype, "strength", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Base UOM business code inherited by commercial items created from this GP.' }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], UpdateGenericProductDto.prototype, "generalUse", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateGenericProductDto.prototype, "adultDosage", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateGenericProductDto.prototype, "pediatricDosage", void 0);
-__decorate([
-    (0, swagger_1.ApiPropertyOptional)(),
-    (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsString)(),
-    __metadata("design:type", String)
-], UpdateGenericProductDto.prototype, "appendixDosages", void 0);
+], UpdateGenericProductDto.prototype, "uomCode", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -309,7 +296,26 @@ __decorate([
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsBoolean)(),
-    __metadata("design:type", Boolean)
-], UpdateGenericProductDto.prototype, "isControlledSubstance", void 0);
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateGenericProductDto.prototype, "source", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateGenericProductDto.prototype, "strengthValue", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UpdateGenericProductDto.prototype, "strengthUnit", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String], description: 'Drug component IDs linked to this product.' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], UpdateGenericProductDto.prototype, "componentIds", void 0);
 //# sourceMappingURL=generic-products.dto.js.map

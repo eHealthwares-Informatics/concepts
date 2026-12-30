@@ -5,15 +5,25 @@ import type { PharmaceuticsType } from '../types/drugs.types';
 import { CreatePharmaceuticsDto, ListPharmaceuticsDto, UpdatePharmaceuticsDto } from '../dto/pharmaceutics.dto';
 import { DrugComponentEntity, PharmaceuticsEntity } from '../entities';
 
-function toPharmaceuticsType(e: PharmaceuticsEntity): PharmaceuticsType {
+export function toPharmaceuticsType(e: PharmaceuticsEntity): PharmaceuticsType {
   return {
     id: e.id,
     code: e.code,
+    emdexCode: e.emdexCode ?? null,
+    pnCode: e.pnCode ?? null,
+    genericKey: e.genericKey ?? null,
+    genericCode: e.genericCode ?? null,
+    genericName: e.genericName ?? null,
+    genericResolution: e.genericResolution ?? null,
     clinicalName: e.clinicalName,
     brandNames: e.brandNames,
     drugClass: e.drugClass,
     bodySystem: e.bodySystem,
     formulations: e.formulations,
+    dosageForms: e.dosageForms ?? null,
+    section: e.section ?? null,
+    nemlCode: e.nemlCode ?? null,
+    source: e.source ?? null,
     chemicalConstituents: e.chemicalConstituents,
     pharmacology: e.pharmacology,
     commonGenericName: e.commonGenericName,
@@ -52,6 +62,19 @@ function toPharmaceuticsType(e: PharmaceuticsEntity): PharmaceuticsType {
     interactiveEffects: e.interactiveEffects,
     renalImpairment: e.renalImpairment,
     hepaticImpairment: e.hepaticImpairment,
+    perioperativeEffects: e.perioperativeEffects ?? null,
+    pregnancyCategory: e.pregnancyCategory ?? null,
+    boxedWarnings: e.boxedWarnings ?? null,
+    fdaIndications: e.fdaIndications ?? null,
+    rxcui: e.rxcui ?? null,
+    pubchemCid: e.pubchemCid ?? null,
+    molecularFormula: e.molecularFormula ?? null,
+    molecularWeight: e.molecularWeight ?? null,
+    iupacName: e.iupacName ?? null,
+    ingredients: e.ingredients ?? null,
+    fieldProvenance: e.fieldProvenance ?? null,
+    sources: e.sources ?? null,
+    aliasResolutions: e.aliasResolutions ?? null,
     createdAt: e.createdAt.toISOString(),
     updatedAt: e.updatedAt.toISOString(),
     deletedAt: e.deletedAt ? e.deletedAt.toISOString() : null,
@@ -113,11 +136,21 @@ export class PharmaceuticsService {
     const drugComponents = await this.resolveDrugComponents(payload.drugComponentIds);
     const entity = this.pharmaceuticsRepository.create({
       code: payload.code,
+      emdexCode: payload.emdexCode ?? null,
+      pnCode: payload.pnCode ?? null,
+      genericKey: payload.genericKey ?? null,
+      genericCode: payload.genericCode ?? null,
+      genericName: payload.genericName ?? null,
+      genericResolution: payload.genericResolution ?? null,
       clinicalName: payload.clinicalName ?? null,
       brandNames: payload.brandNames ?? null,
       drugClass: payload.drugClass ?? null,
       bodySystem: payload.bodySystem ?? null,
       formulations: payload.formulations ?? null,
+      dosageForms: payload.dosageForms ?? null,
+      section: payload.section ?? null,
+      nemlCode: payload.nemlCode ?? null,
+      source: payload.source ?? null,
       chemicalConstituents: payload.chemicalConstituents ?? null,
       pharmacology: payload.pharmacology ?? null,
       commonGenericName: payload.commonGenericName ?? null,
@@ -156,6 +189,19 @@ export class PharmaceuticsService {
       interactiveEffects: payload.interactiveEffects ?? null,
       renalImpairment: payload.renalImpairment ?? null,
       hepaticImpairment: payload.hepaticImpairment ?? null,
+      perioperativeEffects: payload.perioperativeEffects ?? null,
+      pregnancyCategory: payload.pregnancyCategory ?? null,
+      boxedWarnings: payload.boxedWarnings ?? null,
+      fdaIndications: payload.fdaIndications ?? null,
+      rxcui: payload.rxcui ?? null,
+      pubchemCid: payload.pubchemCid ?? null,
+      molecularFormula: payload.molecularFormula ?? null,
+      molecularWeight: payload.molecularWeight ?? null,
+      iupacName: payload.iupacName ?? null,
+      ingredients: payload.ingredients ?? null,
+      fieldProvenance: payload.fieldProvenance ?? null,
+      sources: payload.sources ?? null,
+      aliasResolutions: payload.aliasResolutions ?? null,
       drugComponents,
     });
     const saved = await this.pharmaceuticsRepository.save(entity);
@@ -183,7 +229,9 @@ export class PharmaceuticsService {
 
     // Update all nullable fields
     const nullableFields = [
+      'emdexCode', 'pnCode', 'genericKey', 'genericCode', 'genericName', 'genericResolution',
       'clinicalName', 'brandNames', 'drugClass', 'bodySystem', 'formulations',
+      'dosageForms', 'section', 'nemlCode', 'source',
       'chemicalConstituents', 'pharmacology', 'commonGenericName',
       'indications', 'contraindications', 'precautions', 'warnings',
       'mechanismOfAction', 'adverseEffects', 'drugInteractions',
@@ -194,7 +242,10 @@ export class PharmaceuticsService {
       'adherenceInfo', 'prescriptionReasons', 'recommendations', 'generalDrugUse',
       'patientCounseling', 'nursingConsiderations', 'recommendedLabel',
       'pregnancyEffects', 'breastfeedingEffects', 'interactiveEffects',
-      'renalImpairment', 'hepaticImpairment',
+      'renalImpairment', 'hepaticImpairment', 'perioperativeEffects', 'pregnancyCategory',
+      'boxedWarnings', 'fdaIndications', 'rxcui', 'pubchemCid',
+      'molecularFormula', 'molecularWeight', 'iupacName',
+      'ingredients', 'fieldProvenance', 'sources', 'aliasResolutions',
     ] as const;
 
     for (const field of nullableFields) {

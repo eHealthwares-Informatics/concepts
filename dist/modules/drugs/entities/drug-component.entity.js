@@ -12,10 +12,27 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DrugComponentEntity = void 0;
 const typeorm_1 = require("typeorm");
 const pharmaceutics_entity_1 = require("./pharmaceutics.entity");
+const generic_drug_entity_1 = require("./generic-drug.entity");
+const generic_product_entity_1 = require("./generic-product.entity");
 let DrugComponentEntity = class DrugComponentEntity {
     id;
     name;
+    unii;
+    cas;
+    inchikey;
+    pubchemCid;
+    molecularFormula;
+    molecularWeight;
+    iupacName;
+    canonicalSmiles;
+    substanceType;
+    synonyms;
+    taxonomy;
+    provenanceSource;
+    provenance;
     pharmaceutics;
+    genericDrugs;
+    genericProducts;
     createdAt;
     updatedAt;
     deletedAt;
@@ -30,9 +47,69 @@ __decorate([
     __metadata("design:type", String)
 ], DrugComponentEntity.prototype, "name", void 0);
 __decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "unii", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "cas", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "inchikey", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'pubchem_cid', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "pubchemCid", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'molecular_formula', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "molecularFormula", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'molecular_weight', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "molecularWeight", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'iupac_name', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "iupacName", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'canonical_smiles', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "canonicalSmiles", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'substance_type', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "substanceType", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "synonyms", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "taxonomy", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'provenance_source', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "provenanceSource", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], DrugComponentEntity.prototype, "provenance", void 0);
+__decorate([
     (0, typeorm_1.ManyToMany)(() => pharmaceutics_entity_1.PharmaceuticsEntity, (pharmaceutics) => pharmaceutics.drugComponents),
     __metadata("design:type", Array)
 ], DrugComponentEntity.prototype, "pharmaceutics", void 0);
+__decorate([
+    (0, typeorm_1.ManyToMany)(() => generic_drug_entity_1.GenericDrugEntity, (genericDrug) => genericDrug.ingredients),
+    __metadata("design:type", Array)
+], DrugComponentEntity.prototype, "genericDrugs", void 0);
+__decorate([
+    (0, typeorm_1.ManyToMany)(() => generic_product_entity_1.GenericProductEntity, (genericProduct) => genericProduct.components),
+    __metadata("design:type", Array)
+], DrugComponentEntity.prototype, "genericProducts", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)({ name: 'created_at' }),
     __metadata("design:type", Date)

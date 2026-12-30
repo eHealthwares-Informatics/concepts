@@ -21,6 +21,20 @@ let ManufacturerEntity = class ManufacturerEntity {
     email;
     website;
     address;
+    normalizedName;
+    aliases;
+    applicantIds;
+    manufacturerIds;
+    mergedCodes;
+    nProducts;
+    isManufacturer;
+    isApplicant;
+    nafdacSources;
+    seedCode;
+    seedName;
+    seedMatchMethod;
+    distributor;
+    sources;
     genericProducts;
     createdAt;
     updatedAt;
@@ -59,6 +73,62 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], ManufacturerEntity.prototype, "address", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'normalized_name', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "normalizedName", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "aliases", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'applicant_ids', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "applicantIds", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'manufacturer_ids', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "manufacturerIds", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'merged_codes', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "mergedCodes", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'n_products', type: 'integer', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "nProducts", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'is_manufacturer', type: 'boolean', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "isManufacturer", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'is_applicant', type: 'boolean', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "isApplicant", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'nafdac_sources', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "nafdacSources", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'seed_code', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "seedCode", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'seed_name', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "seedName", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'seed_match_method', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "seedMatchMethod", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "distributor", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], ManufacturerEntity.prototype, "sources", void 0);
 __decorate([
     (0, typeorm_1.OneToMany)(() => generic_product_entity_1.GenericProductEntity, (gp) => gp.manufacturer),
     __metadata("design:type", Array)

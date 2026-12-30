@@ -12,6 +12,20 @@ export declare class CreateManufacturerDto {
     email?: string;
     website?: string;
     address?: string;
+    normalizedName?: string;
+    aliases?: string[];
+    applicantIds?: string[];
+    manufacturerIds?: string[];
+    mergedCodes?: string[];
+    nProducts?: number;
+    isManufacturer?: boolean;
+    isApplicant?: boolean;
+    nafdacSources?: string;
+    seedCode?: string;
+    seedName?: string;
+    seedMatchMethod?: string;
+    distributor?: string[];
+    sources?: string[];
 }
 export declare class UpdateManufacturerDto {
     code?: string;
@@ -21,4 +35,18 @@ export declare class UpdateManufacturerDto {
     email?: string;
     website?: string;
     address?: string;
+    normalizedName?: string;
+    aliases?: string[];
+    applicantIds?: string[];
+    manufacturerIds?: string[];
+    mergedCodes?: string[];
+    nProducts?: number;
+    isManufacturer?: boolean;
+    isApplicant?: boolean;
+    nafdacSources?: string;
+    seedCode?: string;
+    seedName?: string;
+    seedMatchMethod?: string;
+    distributor?: string[];
+    sources?: string[];
 }

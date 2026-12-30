@@ -5,8 +5,20 @@ const core_1 = require("@nestjs/core");
 const common_1 = require("@nestjs/common");
 const app_module_1 = require("./app.module");
 const swagger_1 = require("@nestjs/swagger");
+const LOG_LEVELS = {
+    error: ['error', 'fatal'],
+    warn: ['error', 'fatal', 'warn'],
+    log: ['error', 'fatal', 'warn', 'log'],
+    info: ['error', 'fatal', 'warn', 'log'],
+    debug: ['error', 'fatal', 'warn', 'log', 'debug'],
+    verbose: ['error', 'fatal', 'warn', 'log', 'debug', 'verbose'],
+    silent: [],
+};
+function resolveLoggerLevels(value) {
+    return LOG_LEVELS[(value ?? 'log').toLowerCase()] ?? LOG_LEVELS.log;
+}
 async function bootstrap() {
-    const app = await core_1.NestFactory.create(app_module_1.AppModule);
+    const app = await core_1.NestFactory.create(app_module_1.AppModule, { logger: resolveLoggerLevels(process.env.LOG_LEVEL) });
     app.enableCors();
     app.setGlobalPrefix('api');
     app.useGlobalPipes(new common_1.ValidationPipe({

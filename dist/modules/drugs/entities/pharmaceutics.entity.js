@@ -16,11 +16,21 @@ const drug_component_entity_1 = require("./drug-component.entity");
 let PharmaceuticsEntity = class PharmaceuticsEntity {
     id;
     code;
+    emdexCode;
+    pnCode;
+    genericKey;
+    genericCode;
+    genericName;
+    genericResolution;
     clinicalName;
     brandNames;
     drugClass;
     bodySystem;
     formulations;
+    dosageForms;
+    section;
+    nemlCode;
+    source;
     chemicalConstituents;
     pharmacology;
     commonGenericName;
@@ -35,6 +45,7 @@ let PharmaceuticsEntity = class PharmaceuticsEntity {
     foodInteractions;
     traditionalMedicineEffects;
     dosage;
+    appendixDosages;
     dosePerAgeRange;
     dosePerWeightRange;
     missedDose;
@@ -58,6 +69,19 @@ let PharmaceuticsEntity = class PharmaceuticsEntity {
     interactiveEffects;
     renalImpairment;
     hepaticImpairment;
+    perioperativeEffects;
+    pregnancyCategory;
+    boxedWarnings;
+    fdaIndications;
+    rxcui;
+    pubchemCid;
+    molecularFormula;
+    molecularWeight;
+    iupacName;
+    ingredients;
+    fieldProvenance;
+    sources;
+    aliasResolutions;
     atcCode;
     ndfGenericCode;
     ndfPharmaceuticsCode;
@@ -76,6 +100,30 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text' }),
     __metadata("design:type", String)
 ], PharmaceuticsEntity.prototype, "code", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'emdex_code', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "emdexCode", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'pn_code', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "pnCode", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'generic_key', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "genericKey", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'generic_code', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "genericCode", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'generic_name', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "genericName", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'generic_resolution', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "genericResolution", void 0);
 __decorate([
     (0, typeorm_1.Column)({ name: 'clinical_name', type: 'text', nullable: true }),
     __metadata("design:type", Object)
@@ -96,6 +144,22 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], PharmaceuticsEntity.prototype, "formulations", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'dosage_forms', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "dosageForms", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "section", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'neml_code', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "nemlCode", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "source", void 0);
 __decorate([
     (0, typeorm_1.Column)({ name: 'chemical_constituents', type: 'text', nullable: true }),
     __metadata("design:type", Object)
@@ -129,7 +193,7 @@ __decorate([
     __metadata("design:type", Object)
 ], PharmaceuticsEntity.prototype, "mechanismOfAction", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    (0, typeorm_1.Column)({ name: 'adverse_effects', type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], PharmaceuticsEntity.prototype, "adverseEffects", void 0);
 __decorate([
@@ -152,6 +216,10 @@ __decorate([
     (0, typeorm_1.Column)({ name: 'dosage', type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], PharmaceuticsEntity.prototype, "dosage", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'appendix_dosages', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "appendixDosages", void 0);
 __decorate([
     (0, typeorm_1.Column)({ name: 'dose_per_age_range', type: 'text', nullable: true }),
     __metadata("design:type", Object)
@@ -244,6 +312,58 @@ __decorate([
     (0, typeorm_1.Column)({ name: 'hepatic_impairment', type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], PharmaceuticsEntity.prototype, "hepaticImpairment", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'perioperative_effects', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "perioperativeEffects", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'pregnancy_category', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "pregnancyCategory", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'boxed_warnings', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "boxedWarnings", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'fda_indications', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "fdaIndications", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "rxcui", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'pubchem_cid', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "pubchemCid", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'molecular_formula', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "molecularFormula", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'molecular_weight', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "molecularWeight", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'iupac_name', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "iupacName", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "ingredients", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'field_provenance', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "fieldProvenance", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "sources", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'alias_resolutions', type: 'simple-json', nullable: true }),
+    __metadata("design:type", Object)
+], PharmaceuticsEntity.prototype, "aliasResolutions", void 0);
 __decorate([
     (0, typeorm_1.Column)({ name: 'atc_code', type: 'text', nullable: true }),
     __metadata("design:type", Object)

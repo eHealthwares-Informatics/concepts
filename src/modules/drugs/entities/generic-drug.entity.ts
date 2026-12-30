@@ -12,6 +12,7 @@ import {
 import { GenericProductEntity } from './generic-product.entity';
 import { DrugClassificationEntity } from './drug-classification.entity';
 import { ClinicalGuidelineEntity } from './clinical-guideline.entity';
+import { DrugComponentEntity } from './drug-component.entity';
 
 /**
  * Generic drug entity — the active generic (GN-xxxxx from genericDrugs.csv).
@@ -32,16 +33,33 @@ export class GenericDrugEntity {
   @Column({ type: 'text' })
   name!: string;
 
-  /** ATC code (genericDrugs.csv emdexCode). */
-  @Column({ name: 'emdex_code', type: 'text', nullable: true })
-  emdexCode!: string | null;
+  /** ATC code (genericDrugs.csv emdex_code, which stores ATC codes). */
+  @Column({ name: 'atc_code', type: 'text', nullable: true })
+  atcCode!: string | null;
 
   /** Origin ('' = NDF, 'EMDEx/GP crosswalk mint', 'user/manual', ...). */
   @Column({ type: 'text', nullable: true })
   source!: string | null;
 
+  /** Canonical profile category: plants, minerals, other, biologics, vaccines, oils_animals, others. */
+  @Column({ name: 'profile_type', type: 'text', nullable: true })
+  profileType!: string | null;
+
+  /** Source references supporting this generic record. */
+  @Column({ name: 'provenance_source', type: 'simple-json', nullable: true })
+  provenanceSource!: string[] | null;
+
   @OneToMany(() => GenericProductEntity, (gp) => gp.genericDrug)
   genericProducts!: GenericProductEntity[];
+
+  /** Active ingredients / components (Many-to-Many via generic_drug_components). */
+  @ManyToMany(() => DrugComponentEntity, (dc) => dc.genericDrugs)
+  @JoinTable({
+    name: 'generic_drug_components',
+    joinColumn: { name: 'generic_drug_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'drug_component_id', referencedColumnName: 'id' },
+  })
+  ingredients!: DrugComponentEntity[];
 
   /** All source classifications (NDF, EMDEx and external schemes) via the join table. */
   @ManyToMany(() => DrugClassificationEntity, (c) => c.genericDrugs)

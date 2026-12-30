@@ -11,5 +11,5 @@ export declare class GenericDrugsService {
     }>;
     getByCode(code: string): Promise<GenericDrugType>;
     get(id: string): Promise<GenericDrugType>;
-    private withClassifications;
+    private hydrateRelations;
 }

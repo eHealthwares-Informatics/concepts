@@ -3,8 +3,13 @@ import { ICDSeederService } from '../modules/concepts/seeders/icd.seeder';
 import { DictionarySeederService } from '../modules/concepts/seeders/dictionary.seeder';
 import { FacilitySeederService } from '../modules/facilities/seeders/facility.seeder';
 import { DrugSeederService } from '../modules/drugs/seeders/drug.seeder';
+import { CountriesSeederService } from '../modules/countries/seeders/countries.seeder';
 export interface SeedAllResult {
     facility: {
+        success: boolean;
+        errors: number;
+    };
+    countries: {
         success: boolean;
         errors: number;
     };
@@ -28,11 +33,12 @@ export interface SeedAllResult {
 }
 export declare class SeedOrchestratorService {
     private readonly facilitySeeder;
+    private readonly countriesSeeder;
     private readonly loincSeeder;
     private readonly icdSeeder;
     private readonly drugSeeder;
     private readonly dictionarySeeder;
     private readonly logger;
-    constructor(facilitySeeder: FacilitySeederService, loincSeeder: LoincSeederService, icdSeeder: ICDSeederService, drugSeeder: DrugSeederService, dictionarySeeder: DictionarySeederService);
+    constructor(facilitySeeder: FacilitySeederService, countriesSeeder: CountriesSeederService, loincSeeder: LoincSeederService, icdSeeder: ICDSeederService, drugSeeder: DrugSeederService, dictionarySeeder: DictionarySeederService);
     seedAll(): Promise<SeedAllResult>;
 }

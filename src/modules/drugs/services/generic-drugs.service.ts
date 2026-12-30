@@ -4,6 +4,7 @@ import { IsNull, Repository } from 'typeorm';
 import { ListGenericDrugsDto } from '../dto/generic-drugs.dto';
 import { GenericDrugEntity } from '../entities';
 import type { DrugClassificationType, GenericDrugType } from '../types/drugs.types';
+import { toDrugComponentType } from './drug-components.service';
 
 function toDrugClassificationType(c: { id: string; code: string; type: string; name: string }): DrugClassificationType {
   return { id: c.id, code: c.code, type: c.type, name: c.name };
@@ -17,8 +18,11 @@ function toGenericDrugType(entity: GenericDrugEntity): GenericDrugType {
     name: entity.name,
     genericClass: classifications.find((c) => c.type === 'ndf')?.name ?? null,
     pharmaceuticalClass: classifications.find((c) => c.type === 'emdex_pharmaceutical')?.name ?? null,
-    emdexCode: entity.emdexCode,
+    atcCode: entity.atcCode,
     source: entity.source,
+    profileType: entity.profileType ?? null,
+    provenanceSource: entity.provenanceSource ?? null,
+    ingredients: (entity.ingredients ?? []).map(toDrugComponentType),
     classifications: classifications.map(toDrugClassificationType),
     createdAt: entity.createdAt.toISOString(),
     updatedAt: entity.updatedAt.toISOString(),
@@ -47,31 +51,42 @@ export class GenericDrugsService {
       }).distinct(true);
     }
     const [data, total] = await qb.getManyAndCount();
-    await this.withClassifications(data);
+    await this.hydrateRelations(data);
     return { data: data.map(toGenericDrugType), total };
   }
 
   async getByCode(code: string): Promise<GenericDrugType> {
-    const item = await this.repo.findOne({ where: { code, deletedAt: IsNull() }, relations: { classifications: true } });
+    const item = await this.repo.findOne({
+      where: { code, deletedAt: IsNull() },
+      relations: { classifications: true, ingredients: true },
+    });
     if (!item) throw new NotFoundException('Generic drug not found');
     return toGenericDrugType(item);
   }
 
   async get(id: string): Promise<GenericDrugType> {
-    const item = await this.repo.findOne({ where: { id, deletedAt: IsNull() }, relations: { classifications: true } });
+    const item = await this.repo.findOne({
+      where: { id, deletedAt: IsNull() },
+      relations: { classifications: true, ingredients: true },
+    });
     if (!item) throw new NotFoundException('Generic drug not found');
     return toGenericDrugType(item);
   }
 
-  private async withClassifications(entities: GenericDrugEntity[]): Promise<void> {
+  private async hydrateRelations(entities: GenericDrugEntity[]): Promise<void> {
     if (!entities.length) return;
     const ids = entities.map((e) => e.id);
     const rows = await this.repo
       .createQueryBuilder('gd')
       .leftJoinAndSelect('gd.classifications', 'c')
+      .leftJoinAndSelect('gd.ingredients', 'ingredient')
       .where('gd.id IN (:...ids)', { ids })
       .getMany();
-    const byId = new Map(rows.map((r) => [r.id, r.classifications ?? []]));
-    for (const ent of entities) ent.classifications = byId.get(ent.id) ?? [];
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    for (const ent of entities) {
+      const full = byId.get(ent.id);
+      ent.classifications = full?.classifications ?? [];
+      ent.ingredients = full?.ingredients ?? [];
+    }
   }
 }

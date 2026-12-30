@@ -20,7 +20,7 @@ export declare class FacilitiesService {
     }>;
     getById(id: string): Promise<FacilityEntity>;
     getByCode(code: string): Promise<FacilityEntity>;
-    getStates(): Promise<StateEntity[]>;
+    getStates(countryCode?: string): Promise<StateEntity[]>;
     findNearby(lat: number, lng: number, radiusKm: number, limit: number): Promise<{
         id: string;
         facilityId: string;

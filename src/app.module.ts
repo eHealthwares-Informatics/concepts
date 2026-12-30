@@ -47,6 +47,7 @@ import {
 import {
   ClinicalGuidelineEntity,
   GuidelineDrugLineEntity,
+  GuidelineDrugLineMatchEntity,
   GuidelineEvidenceEntity,
 } from './modules/drugs/entities';
 
@@ -90,6 +91,7 @@ import {
           ManufacturerEntity,
           ClinicalGuidelineEntity,
           GuidelineDrugLineEntity,
+          GuidelineDrugLineMatchEntity,
           GuidelineEvidenceEntity,
           PharmacyEntity,
           DiagnosticCenterEntity,

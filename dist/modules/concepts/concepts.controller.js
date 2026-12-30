@@ -60,6 +60,19 @@ let ConceptsController = class ConceptsController {
             filters,
         });
     }
+    async suggest(concept, term, limit) {
+        const data = await this.conceptsService.suggest(concept, term, Number(limit || 20));
+        return {
+            data: data.map((row) => ({
+                id: row.id,
+                concept: row.concept,
+                code: row.code,
+                name: row.name ?? row.shortName ?? row.longName ?? row.code,
+                shortName: row.shortName ?? null,
+                longName: row.longName ?? null,
+            })),
+        };
+    }
     async searchConcept(concept, conceptCode, metadata) {
         return {
             data: await this.conceptsService.searchConcept(concept, conceptCode, metadata === 'true'),
@@ -220,6 +233,19 @@ __decorate([
     __metadata("design:paramtypes", [Object, String, String]),
     __metadata("design:returntype", Promise)
 ], ConceptsController.prototype, "listConcepts", null);
+__decorate([
+    (0, common_1.Get)('suggest'),
+    (0, swagger_1.ApiOperation)({ summary: 'Autocomplete concepts for a module' }),
+    (0, swagger_1.ApiQuery)({ name: 'concept', required: true }),
+    (0, swagger_1.ApiQuery)({ name: 'term', required: false }),
+    (0, swagger_1.ApiQuery)({ name: 'limit', required: false }),
+    __param(0, (0, common_1.Query)('concept')),
+    __param(1, (0, common_1.Query)('term')),
+    __param(2, (0, common_1.Query)('limit')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String, String]),
+    __metadata("design:returntype", Promise)
+], ConceptsController.prototype, "suggest", null);
 __decorate([
     (0, common_1.Get)('search/:concept/:conceptCode'),
     (0, swagger_1.ApiOperation)({ summary: 'Search concept by concept and code' }),

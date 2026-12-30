@@ -14,7 +14,7 @@ export declare class PharmaciesService {
         limit: number;
     }>;
     get(id: string): Promise<PharmacyType>;
-    findNearby(lat: number, lng: number, radiusKm: number, limit: number): Promise<{
+    findNearby(lat: number, lng: number, radiusKm: number, limit: number, searchQuery?: string): Promise<{
         id: string;
         premisesId: string;
         premisesName: string | null;

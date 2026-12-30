@@ -47,11 +47,21 @@ __decorate([
 ], ListPharmaceuticsDto.prototype, "search", void 0);
 class CreatePharmaceuticsDto {
     code;
+    emdexCode;
+    pnCode;
+    genericKey;
+    genericCode;
+    genericName;
+    genericResolution;
     clinicalName;
     brandNames;
     drugClass;
     bodySystem;
     formulations;
+    dosageForms;
+    section;
+    nemlCode;
+    source;
     chemicalConstituents;
     pharmacology;
     commonGenericName;
@@ -66,6 +76,7 @@ class CreatePharmaceuticsDto {
     foodInteractions;
     traditionalMedicineEffects;
     dosage;
+    appendixDosages;
     dosePerAgeRange;
     dosePerWeightRange;
     missedDose;
@@ -89,6 +100,19 @@ class CreatePharmaceuticsDto {
     interactiveEffects;
     renalImpairment;
     hepaticImpairment;
+    perioperativeEffects;
+    pregnancyCategory;
+    boxedWarnings;
+    fdaIndications;
+    rxcui;
+    pubchemCid;
+    molecularFormula;
+    molecularWeight;
+    iupacName;
+    ingredients;
+    fieldProvenance;
+    sources;
+    aliasResolutions;
     drugComponentIds;
 }
 exports.CreatePharmaceuticsDto = CreatePharmaceuticsDto;
@@ -98,6 +122,42 @@ __decorate([
     (0, class_validator_1.MaxLength)(64),
     __metadata("design:type", String)
 ], CreatePharmaceuticsDto.prototype, "code", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "emdexCode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "pnCode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "genericKey", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "genericCode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "genericName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "genericResolution", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -128,6 +188,30 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreatePharmaceuticsDto.prototype, "formulations", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "dosageForms", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "section", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "nemlCode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "source", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -212,6 +296,12 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreatePharmaceuticsDto.prototype, "dosage", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Structured age/indication appendix schedules as JSON or source text.' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "appendixDosages", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     (0, class_validator_1.IsOptional)(),
@@ -350,6 +440,88 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreatePharmaceuticsDto.prototype, "hepaticImpairment", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "perioperativeEffects", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "pregnancyCategory", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreatePharmaceuticsDto.prototype, "boxedWarnings", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreatePharmaceuticsDto.prototype, "fdaIndications", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "rxcui", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "pubchemCid", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "molecularFormula", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "molecularWeight", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreatePharmaceuticsDto.prototype, "iupacName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreatePharmaceuticsDto.prototype, "ingredients", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: Object }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
+    __metadata("design:type", Object)
+], CreatePharmaceuticsDto.prototype, "fieldProvenance", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Array)
+], CreatePharmaceuticsDto.prototype, "sources", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [Object] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    __metadata("design:type", Array)
+], CreatePharmaceuticsDto.prototype, "aliasResolutions", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: [String] }),
     (0, class_validator_1.IsOptional)(),

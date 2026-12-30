@@ -6,7 +6,33 @@ export declare class ListDrugComponentsDto {
 }
 export declare class CreateDrugComponentDto {
     name: string;
+    unii?: string;
+    cas?: string;
+    inchikey?: string;
+    pubchemCid?: string;
+    molecularFormula?: string;
+    molecularWeight?: string;
+    iupacName?: string;
+    canonicalSmiles?: string;
+    substanceType?: string;
+    synonyms?: string[];
+    taxonomy?: Record<string, unknown>;
+    provenanceSource?: string[];
+    provenance?: Record<string, unknown>;
 }
 export declare class UpdateDrugComponentDto {
     name?: string;
+    unii?: string;
+    cas?: string;
+    inchikey?: string;
+    pubchemCid?: string;
+    molecularFormula?: string;
+    molecularWeight?: string;
+    iupacName?: string;
+    canonicalSmiles?: string;
+    substanceType?: string;
+    synonyms?: string[];
+    taxonomy?: Record<string, unknown>;
+    provenanceSource?: string[];
+    provenance?: Record<string, unknown>;
 }

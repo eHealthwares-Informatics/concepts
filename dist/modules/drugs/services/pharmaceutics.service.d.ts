@@ -2,6 +2,7 @@ import { Repository } from 'typeorm';
 import type { PharmaceuticsType } from '../types/drugs.types';
 import { CreatePharmaceuticsDto, ListPharmaceuticsDto, UpdatePharmaceuticsDto } from '../dto/pharmaceutics.dto';
 import { DrugComponentEntity, PharmaceuticsEntity } from '../entities';
+export declare function toPharmaceuticsType(e: PharmaceuticsEntity): PharmaceuticsType;
 export declare class PharmaceuticsService {
     private readonly pharmaceuticsRepository;
     private readonly drugComponentRepository;

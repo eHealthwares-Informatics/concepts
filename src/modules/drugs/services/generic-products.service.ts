@@ -3,65 +3,24 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { In, IsNull, Repository } from 'typeorm';
 import type { DrugClassificationType, GenericDrugType, GenericProductType } from '../types/drugs.types';
 import { CreateGenericProductDto, ListGenericProductsDto, UpdateGenericProductDto } from '../dto/generic-products.dto';
-import { DrugClassificationEntity, GenericDrugEntity, GenericProductEntity, PharmaceuticsEntity } from '../entities';
-import { PharmaceuticsType } from '../types/drugs.types';
+import {
+  DrugClassificationEntity,
+  DrugComponentEntity,
+  GenericDrugEntity,
+  GenericProductEntity,
+  PharmaceuticsEntity,
+} from '../entities';
+import { toPharmaceuticsType } from './pharmaceutics.service';
+import { toDrugComponentType } from './drug-components.service';
 
 function toDrugClassificationType(c: { id: string; code: string; type: string; name: string }): DrugClassificationType {
   return { id: c.id, code: c.code, type: c.type, name: c.name };
 }
 
-function toPharmaceuticsType(e: PharmaceuticsEntity): PharmaceuticsType {
-  return {
-    id: e.id,
-    code: e.code,
-    clinicalName: e.clinicalName,
-    brandNames: e.brandNames,
-    drugClass: e.drugClass,
-    bodySystem: e.bodySystem,
-    formulations: e.formulations,
-    chemicalConstituents: e.chemicalConstituents,
-    pharmacology: e.pharmacology,
-    commonGenericName: e.commonGenericName,
-    indications: e.indications,
-    contraindications: e.contraindications,
-    precautions: e.precautions,
-    warnings: e.warnings,
-    mechanismOfAction: e.mechanismOfAction,
-    adverseEffects: e.adverseEffects,
-    drugInteractions: e.drugInteractions,
-    ivIncompatibilities: e.ivIncompatibilities,
-    foodInteractions: e.foodInteractions,
-    traditionalMedicineEffects: e.traditionalMedicineEffects,
-    dosage: e.dosage,
-    appendixDosages: e.appendixDosages,
-    dosePerAgeRange: e.dosePerAgeRange,
-    dosePerWeightRange: e.dosePerWeightRange,
-    missedDose: e.missedDose,
-    bodyWeightAndAge: e.bodyWeightAndAge,
-    physiologicalVariables: e.physiologicalVariables,
-    pharmacokineticVariables: e.pharmacokineticVariables,
-    diseaseVariables: e.diseaseVariables,
-    environmentalVariables: e.environmentalVariables,
-    extremesOfAge: e.extremesOfAge,
-    intercurrentIllness: e.intercurrentIllness,
-    adherenceInfo: e.adherenceInfo,
-    prescriptionReasons: e.prescriptionReasons,
-    recommendations: e.recommendations,
-    generalDrugUse: e.generalDrugUse,
-    patientCounseling: e.patientCounseling,
-    nursingConsiderations: e.nursingConsiderations,
-    recommendedLabel: e.recommendedLabel,
-    isControlledSubstance: e.isControlledSubstance,
-    pregnancyEffects: e.pregnancyEffects,
-    breastfeedingEffects: e.breastfeedingEffects,
-    interactiveEffects: e.interactiveEffects,
-    renalImpairment: e.renalImpairment,
-    hepaticImpairment: e.hepaticImpairment,
-    createdAt: e.createdAt.toISOString(),
-    updatedAt: e.updatedAt.toISOString(),
-    deletedAt: e.deletedAt ? e.deletedAt.toISOString() : null,
-  };
-}
+const GENERIC_PRODUCT_NULLABLE_FIELDS = [
+  'dosageForm', 'strength', 'uomCode', 'emdexCode', 'source',
+  'strengthValue', 'strengthUnit',
+] as const;
 
 function toGenericDrugType(entity: GenericDrugEntity | null): GenericDrugType | null {
   if (!entity) return null;
@@ -72,8 +31,11 @@ function toGenericDrugType(entity: GenericDrugEntity | null): GenericDrugType | 
     name: entity.name,
     genericClass: classifications.find((c) => c.type === 'ndf')?.name ?? null,
     pharmaceuticalClass: classifications.find((c) => c.type === 'emdex_pharmaceutical')?.name ?? null,
-    emdexCode: entity.emdexCode,
+    atcCode: entity.atcCode,
     source: entity.source,
+    profileType: entity.profileType ?? null,
+    provenanceSource: entity.provenanceSource ?? null,
+    ingredients: (entity.ingredients ?? []).map(toDrugComponentType),
     classifications: classifications.map(toDrugClassificationType),
     createdAt: entity.createdAt.toISOString(),
     updatedAt: entity.updatedAt.toISOString(),
@@ -92,6 +54,10 @@ function toGenericProductType(entity: GenericProductEntity): GenericProductType 
     dosageForm: entity.dosageForm,
     strength: entity.strength,
     uomCode: entity.uomCode,
+    source: entity.source ?? null,
+    strengthValue: entity.strengthValue ?? null,
+    strengthUnit: entity.strengthUnit ?? null,
+    components: (entity.components ?? []).map(toDrugComponentType),
     // Legacy API fields are projections from the linked monograph. They are
     // not duplicated on the generic product row.
     generalUse: entity.pharmaceutics?.generalDrugUse ?? null,
@@ -126,6 +92,8 @@ export class GenericProductsService {
     private readonly genericDrugRepository: Repository<GenericDrugEntity>,
     @InjectRepository(DrugClassificationEntity)
     private readonly classificationRepository: Repository<DrugClassificationEntity>,
+    @InjectRepository(DrugComponentEntity)
+    private readonly drugComponentRepository: Repository<DrugComponentEntity>,
   ) {}
 
   async list(query: ListGenericProductsDto): Promise<{ data: GenericProductType[]; total: number }> {
@@ -155,7 +123,7 @@ export class GenericProductsService {
   async get(id: string): Promise<GenericProductType> {
     const item = await this.genericProductRepository.findOne({
       where: { id, deletedAt: IsNull() },
-      relations: { pharmaceutics: true, genericDrug: true, classifications: true },
+      relations: { pharmaceutics: true, genericDrug: true, classifications: true, components: true },
     });
     if (!item) throw new NotFoundException('Generic product not found');
     await this.hydrateDrugs([item]);
@@ -165,7 +133,7 @@ export class GenericProductsService {
   async getByCode(code: string): Promise<GenericProductType> {
     const item = await this.genericProductRepository.findOne({
       where: { code, deletedAt: IsNull() },
-      relations: { pharmaceutics: true, genericDrug: true, classifications: true },
+      relations: { pharmaceutics: true, genericDrug: true, classifications: true, components: true },
     });
     if (!item) throw new NotFoundException('Generic product not found');
     await this.hydrateDrugs([item]);
@@ -184,6 +152,7 @@ export class GenericProductsService {
     if (!pharmaceutics) throw new BadRequestException('Pharmaceutics not found');
 
     const classifications = await this.resolveClassifications(payload.classificationCodes, payload.classificationIds);
+    const components = await this.resolveComponents(payload.componentIds);
 
     const entity = this.genericProductRepository.create({
       code: payload.code,
@@ -192,14 +161,18 @@ export class GenericProductsService {
       strength: payload.strength ?? null,
       uomCode: payload.uomCode ?? null,
       emdexCode: payload.emdexCode ?? null,
+      source: payload.source ?? null,
+      strengthValue: payload.strengthValue ?? null,
+      strengthUnit: payload.strengthUnit ?? null,
       isPrescriptionRequired: payload.isPrescriptionRequired ?? false,
       pharmaceutics,
       classifications,
+      components,
     });
     const saved = await this.genericProductRepository.save(entity);
     const full = await this.genericProductRepository.findOneOrFail({
       where: { id: saved.id, deletedAt: IsNull() },
-      relations: { pharmaceutics: true, classifications: true, genericDrug: true },
+      relations: { pharmaceutics: true, classifications: true, genericDrug: true, components: true },
     });
     await this.hydrateDrugs([full]);
     return toGenericProductType(full);
@@ -208,7 +181,7 @@ export class GenericProductsService {
   async update(id: string, payload: UpdateGenericProductDto): Promise<GenericProductType> {
     const item = await this.genericProductRepository.findOne({
       where: { id, deletedAt: IsNull() },
-      relations: { pharmaceutics: true },
+      relations: { pharmaceutics: true, components: true },
     });
     if (!item) throw new NotFoundException('Generic product not found');
 
@@ -232,17 +205,22 @@ export class GenericProductsService {
       item.classifications = await this.resolveClassifications(payload.classificationCodes, payload.classificationIds);
     }
 
+    if (payload.componentIds !== undefined) {
+      item.components = await this.resolveComponents(payload.componentIds);
+    }
+
     if (payload.name !== undefined) item.name = payload.name;
-    if (payload.dosageForm !== undefined) item.dosageForm = payload.dosageForm ?? null;
-    if (payload.strength !== undefined) item.strength = payload.strength ?? null;
-    if (payload.uomCode !== undefined) item.uomCode = payload.uomCode ?? null;
-    if (payload.emdexCode !== undefined) item.emdexCode = payload.emdexCode ?? null;
+    for (const field of GENERIC_PRODUCT_NULLABLE_FIELDS) {
+      if (payload[field] !== undefined) {
+        (item as any)[field] = payload[field] ?? null;
+      }
+    }
     if (payload.isPrescriptionRequired !== undefined) item.isPrescriptionRequired = payload.isPrescriptionRequired;
 
     const saved = await this.genericProductRepository.save(item);
     const full = await this.genericProductRepository.findOneOrFail({
       where: { id: saved.id, deletedAt: IsNull() },
-      relations: { pharmaceutics: true, classifications: true, genericDrug: true },
+      relations: { pharmaceutics: true, classifications: true, genericDrug: true, components: true },
     });
     await this.hydrateDrugs([full]);
     return toGenericProductType(full);
@@ -256,7 +234,12 @@ export class GenericProductsService {
   async searchAll(): Promise<GenericProductType[]> {
     const items = await this.genericProductRepository.find({
       where: { deletedAt: IsNull() },
-      relations: { pharmaceutics: true, classifications: true, genericDrug: { classifications: true } },
+      relations: {
+        pharmaceutics: true,
+        classifications: true,
+        components: true,
+        genericDrug: { classifications: true, ingredients: true },
+      },
     });
     return items.map(toGenericProductType);
   }
@@ -267,11 +250,31 @@ export class GenericProductsService {
     const rows = await this.genericProductRepository
       .createQueryBuilder('gp')
       .leftJoinAndSelect('gp.classifications', 'c')
+      .leftJoinAndSelect('gp.components', 'component')
       .where('gp.id IN (:...ids)', { ids })
       .getMany();
-    const byId = new Map(rows.map((r) => [r.id, r.classifications ?? []]));
-    for (const p of products) p.classifications = byId.get(p.id) ?? [];
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    for (const p of products) {
+      const full = byId.get(p.id);
+      p.classifications = full?.classifications ?? [];
+      p.components = full?.components ?? [];
+    }
     await this.hydrateDrugs(products);
+  }
+
+  private async resolveComponents(ids?: string[]): Promise<DrugComponentEntity[]> {
+    if (!ids?.length) return [];
+    const uniqueIds = [...new Set(ids.map((id) => id.trim()).filter(Boolean))];
+    if (!uniqueIds.length) return [];
+    const rows = await this.drugComponentRepository.find({
+      where: { id: In(uniqueIds), deletedAt: IsNull() },
+    });
+    if (rows.length !== uniqueIds.length) {
+      const found = new Set(rows.map((row) => row.id));
+      const missing = uniqueIds.filter((id) => !found.has(id));
+      throw new BadRequestException(`Unknown component IDs: ${missing.join(', ')}`);
+    }
+    return rows;
   }
 
   private async resolveClassifications(codes?: string[], ids?: string[]): Promise<DrugClassificationEntity[]> {
@@ -308,11 +311,15 @@ export class GenericProductsService {
     const rows = await this.genericDrugRepository
       .createQueryBuilder('gd')
       .leftJoinAndSelect('gd.classifications', 'c')
+      .leftJoinAndSelect('gd.ingredients', 'drugIngredient')
       .where('gd.id IN (:...ids)', { ids: drugIds })
       .getMany();
-    const byId = new Map(rows.map((r) => [r.id, r.classifications ?? []]));
+    const byId = new Map(rows.map((r) => [r.id, r]));
     for (const p of products) {
-      if (p.genericDrug) p.genericDrug.classifications = byId.get(p.genericDrug.id) ?? [];
+      if (!p.genericDrug) continue;
+      const full = byId.get(p.genericDrug.id);
+      p.genericDrug.classifications = full?.classifications ?? [];
+      p.genericDrug.ingredients = full?.ingredients ?? [];
     }
   }
 }

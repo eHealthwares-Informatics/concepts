@@ -33,6 +33,30 @@ export class PharmaceuticsEntity {
   @Column({ type: 'text' })
   code!: string;
 
+  /** EMDEx source code (EM-xxxx). */
+  @Column({ name: 'emdex_code', type: 'text', nullable: true })
+  emdexCode!: string | null;
+
+  /** NDF pharmaceutics code (PN-xxxx) preserved from the source. */
+  @Column({ name: 'pn_code', type: 'text', nullable: true })
+  pnCode!: string | null;
+
+  /** Canonical generic key linked to this monograph. */
+  @Column({ name: 'generic_key', type: 'text', nullable: true })
+  genericKey!: string | null;
+
+  /** Canonical generic code (GN-xxxxx) linked to this monograph. */
+  @Column({ name: 'generic_code', type: 'text', nullable: true })
+  genericCode!: string | null;
+
+  /** Canonical generic display name linked to this monograph. */
+  @Column({ name: 'generic_name', type: 'text', nullable: true })
+  genericName!: string | null;
+
+  /** How the generic link was resolved (direct_code, merged_code, name_match). */
+  @Column({ name: 'generic_resolution', type: 'text', nullable: true })
+  genericResolution!: string | null;
+
   /** INN / generic name (EMDEx: drug_name). */
   @Column({ name: 'clinical_name', type: 'text', nullable: true })
   clinicalName!: string | null;
@@ -52,6 +76,22 @@ export class PharmaceuticsEntity {
   /** Available formulations (EMDEx: drug_formulations). */
   @Column({ type: 'text', nullable: true })
   formulations!: string | null;
+
+  /** Dosage forms summary from the source pharmaceutics CSV. */
+  @Column({ name: 'dosage_forms', type: 'text', nullable: true })
+  dosageForms!: string | null;
+
+  /** Formulary section / chapter. */
+  @Column({ type: 'text', nullable: true })
+  section!: string | null;
+
+  /** Nigerian Essential Medicines List code, when present. */
+  @Column({ name: 'neml_code', type: 'text', nullable: true })
+  nemlCode!: string | null;
+
+  /** Source file / dataset label from canonical provenance. */
+  @Column({ type: 'text', nullable: true })
+  source!: string | null;
 
   /** Chemical constituents (from NDF/pharmaceutics.csv). */
   @Column({ name: 'chemical_constituents', type: 'text', nullable: true })
@@ -82,7 +122,7 @@ export class PharmaceuticsEntity {
   @Column({ name: 'mechanism_of_action', type: 'text', nullable: true })
   mechanismOfAction!: string | null;
 
-  @Column({ type: 'text', nullable: true })
+  @Column({ name: 'adverse_effects', type: 'text', nullable: true })
   adverseEffects!: string | null;
 
   @Column({ name: 'drug_interactions', type: 'text', nullable: true })
@@ -182,6 +222,53 @@ export class PharmaceuticsEntity {
 
   @Column({ name: 'hepatic_impairment', type: 'text', nullable: true })
   hepaticImpairment!: string | null;
+
+  @Column({ name: 'perioperative_effects', type: 'text', nullable: true })
+  perioperativeEffects!: string | null;
+
+  @Column({ name: 'pregnancy_category', type: 'text', nullable: true })
+  pregnancyCategory!: string | null;
+
+  @Column({ name: 'boxed_warnings', type: 'simple-json', nullable: true })
+  boxedWarnings!: string[] | null;
+
+  @Column({ name: 'fda_indications', type: 'simple-json', nullable: true })
+  fdaIndications!: string[] | null;
+
+  // ── Chemistry & external identifiers ───────────────────────────────────
+
+  @Column({ type: 'text', nullable: true })
+  rxcui!: string | null;
+
+  @Column({ name: 'pubchem_cid', type: 'text', nullable: true })
+  pubchemCid!: string | null;
+
+  @Column({ name: 'molecular_formula', type: 'text', nullable: true })
+  molecularFormula!: string | null;
+
+  @Column({ name: 'molecular_weight', type: 'text', nullable: true })
+  molecularWeight!: string | null;
+
+  @Column({ name: 'iupac_name', type: 'text', nullable: true })
+  iupacName!: string | null;
+
+  // ── Provenance / canonical mapping ─────────────────────────────────────
+
+  /** Canonical ingredient keys for this monograph. */
+  @Column({ type: 'simple-json', nullable: true })
+  ingredients!: string[] | null;
+
+  /** Field-level source provenance (field -> source path). */
+  @Column({ name: 'field_provenance', type: 'simple-json', nullable: true })
+  fieldProvenance!: Record<string, string> | null;
+
+  /** All source datasets contributing to this record. */
+  @Column({ type: 'simple-json', nullable: true })
+  sources!: string[] | null;
+
+  /** OCR/alias resolutions applied to this record. */
+  @Column({ name: 'alias_resolutions', type: 'simple-json', nullable: true })
+  aliasResolutions!: Array<Record<string, unknown>> | null;
 
   // ── EMDEx <-> NDF crosswalk ────────────────────────────────────────────
 

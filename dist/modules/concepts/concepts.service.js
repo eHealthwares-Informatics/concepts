@@ -59,7 +59,29 @@ let ConceptsService = class ConceptsService {
         const qb = this.conceptCodeRepository.createQueryBuilder('concept');
         return (0, list_1.executeListQuery)(qb, 'concept', query);
     }
-    parseFilter(value) {
+    async suggest(concept, term, limit = 20) {
+        const take = Math.min(Math.max(Number(limit) || 20, 1), 50);
+        const qb = this.conceptCodeRepository
+            .createQueryBuilder('concept')
+            .where('concept.concept = :concept', { concept })
+            .orderBy('concept.name', 'ASC')
+            .take(take);
+        if (term?.trim()) {
+            qb.andWhere(new typeorm_2.Brackets((where) => {
+                where
+                    .where('concept.code ILIKE :term', { term: `%${term.trim()}%` })
+                    .orWhere('concept.name ILIKE :term', { term: `%${term.trim()}%` })
+                    .orWhere('concept.shortName ILIKE :term', {
+                    term: `%${term.trim()}%`,
+                })
+                    .orWhere('concept.longName ILIKE :term', {
+                    term: `%${term.trim()}%`,
+                });
+            }));
+        }
+        return qb.getMany();
+    }
+    async parseFilter(value) {
         const [type, rawValue, rawValueTo] = value.split(':');
         return {
             type,

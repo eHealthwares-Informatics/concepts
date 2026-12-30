@@ -44,10 +44,10 @@ __decorate([
 ], ListDrugClassificationsDto.prototype, "limit", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        enum: ['therapeutic', 'pharmaceutical', 'ndf_therapeutic', 'ndf_pharmaceutical'],
+        enum: ['therapeutic', 'pharmaceutical', 'ndf_therapeutic', 'emdex_pharmaceutical'],
     }),
     (0, class_validator_1.IsOptional)(),
-    (0, class_validator_1.IsIn)(['therapeutic', 'pharmaceutical', 'ndf_therapeutic', 'ndf_pharmaceutical']),
+    (0, class_validator_1.IsIn)(['therapeutic', 'pharmaceutical', 'ndf_therapeutic', 'emdex_pharmaceutical']),
     __metadata("design:type", String)
 ], ListDrugClassificationsDto.prototype, "type", void 0);
 __decorate([

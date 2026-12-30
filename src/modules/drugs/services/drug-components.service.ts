@@ -5,13 +5,32 @@ import type { DrugComponentType } from '../types/drugs.types';
 import { CreateDrugComponentDto, ListDrugComponentsDto, UpdateDrugComponentDto } from '../dto/drug-components.dto';
 import { DrugComponentEntity } from '../entities';
 
-const toDrugComponentType = (entity: DrugComponentEntity): DrugComponentType => ({
+export const toDrugComponentType = (entity: DrugComponentEntity): DrugComponentType => ({
   id: entity.id,
   name: entity.name,
+  unii: entity.unii ?? null,
+  cas: entity.cas ?? null,
+  inchikey: entity.inchikey ?? null,
+  pubchemCid: entity.pubchemCid ?? null,
+  molecularFormula: entity.molecularFormula ?? null,
+  molecularWeight: entity.molecularWeight ?? null,
+  iupacName: entity.iupacName ?? null,
+  canonicalSmiles: entity.canonicalSmiles ?? null,
+  substanceType: entity.substanceType ?? null,
+  synonyms: entity.synonyms ?? null,
+  taxonomy: entity.taxonomy ?? null,
+  provenanceSource: entity.provenanceSource ?? null,
+  provenance: entity.provenance ?? null,
   createdAt: entity.createdAt.toISOString(),
   updatedAt: entity.updatedAt.toISOString(),
   deletedAt: entity.deletedAt ? entity.deletedAt.toISOString() : null,
 });
+
+const DRUG_COMPONENT_NULLABLE_FIELDS = [
+  'unii', 'cas', 'inchikey', 'pubchemCid', 'molecularFormula', 'molecularWeight',
+  'iupacName', 'canonicalSmiles', 'substanceType', 'synonyms', 'taxonomy',
+  'provenanceSource', 'provenance',
+] as const;
 
 @Injectable()
 export class DrugComponentsService {
@@ -50,7 +69,22 @@ export class DrugComponentsService {
     });
     if (duplicate) throw new BadRequestException('Drug component name already exists');
 
-    const entity = this.drugComponentRepository.create({ name: payload.name });
+    const entity = this.drugComponentRepository.create({
+      name: payload.name,
+      unii: payload.unii ?? null,
+      cas: payload.cas ?? null,
+      inchikey: payload.inchikey ?? null,
+      pubchemCid: payload.pubchemCid ?? null,
+      molecularFormula: payload.molecularFormula ?? null,
+      molecularWeight: payload.molecularWeight ?? null,
+      iupacName: payload.iupacName ?? null,
+      canonicalSmiles: payload.canonicalSmiles ?? null,
+      substanceType: payload.substanceType ?? null,
+      synonyms: payload.synonyms ?? null,
+      taxonomy: payload.taxonomy ?? null,
+      provenanceSource: payload.provenanceSource ?? null,
+      provenance: payload.provenance ?? null,
+    });
     const saved = await this.drugComponentRepository.save(entity);
     return toDrugComponentType(saved);
   }
@@ -67,6 +101,12 @@ export class DrugComponentsService {
       });
       if (duplicate) throw new BadRequestException('Drug component name already exists');
       item.name = payload.name;
+    }
+
+    for (const field of DRUG_COMPONENT_NULLABLE_FIELDS) {
+      if (payload[field] !== undefined) {
+        (item as any)[field] = payload[field] ?? null;
+      }
     }
 
     const saved = await this.drugComponentRepository.save(item);

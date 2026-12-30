@@ -6,11 +6,21 @@ export declare class ListPharmaceuticsDto {
 }
 export declare class CreatePharmaceuticsDto {
     code: string;
+    emdexCode?: string;
+    pnCode?: string;
+    genericKey?: string;
+    genericCode?: string;
+    genericName?: string;
+    genericResolution?: string;
     clinicalName?: string;
     brandNames?: string;
     drugClass?: string;
     bodySystem?: string;
     formulations?: string;
+    dosageForms?: string;
+    section?: string;
+    nemlCode?: string;
+    source?: string;
     chemicalConstituents?: string;
     pharmacology?: string;
     commonGenericName?: string;
@@ -25,6 +35,7 @@ export declare class CreatePharmaceuticsDto {
     foodInteractions?: string;
     traditionalMedicineEffects?: string;
     dosage?: string;
+    appendixDosages?: string;
     dosePerAgeRange?: string;
     dosePerWeightRange?: string;
     missedDose?: string;
@@ -48,6 +59,19 @@ export declare class CreatePharmaceuticsDto {
     interactiveEffects?: string;
     renalImpairment?: string;
     hepaticImpairment?: string;
+    perioperativeEffects?: string;
+    pregnancyCategory?: string;
+    boxedWarnings?: string[];
+    fdaIndications?: string[];
+    rxcui?: string;
+    pubchemCid?: string;
+    molecularFormula?: string;
+    molecularWeight?: string;
+    iupacName?: string;
+    ingredients?: string[];
+    fieldProvenance?: Record<string, string>;
+    sources?: string[];
+    aliasResolutions?: Array<Record<string, unknown>>;
     drugComponentIds?: string[];
 }
 export declare class UpdatePharmaceuticsDto extends CreatePharmaceuticsDto {

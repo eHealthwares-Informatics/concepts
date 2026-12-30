@@ -27,11 +27,12 @@ export declare class ConceptsService {
         };
         meta: any;
     }>;
-    parseFilter(value: string): {
+    suggest(concept: string, term?: string, limit?: number): Promise<ConceptCodingEntity[]>;
+    parseFilter(value: string): Promise<{
         type: string;
         value: string | undefined;
         valueTo: string | undefined;
-    };
+    }>;
     getConcept(id: string): Promise<ConceptCodingEntity>;
     updateConcept(id: string, payload: Partial<ConceptCodingEntity>): Promise<ConceptCodingEntity>;
     deleteConcept(id: string): Promise<{

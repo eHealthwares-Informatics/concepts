@@ -1,11 +1,21 @@
 export type PharmaceuticsType = {
   id: string;
   code: string;
+  emdexCode: string | null;
+  pnCode: string | null;
+  genericKey: string | null;
+  genericCode: string | null;
+  genericName: string | null;
+  genericResolution: string | null;
   clinicalName: string | null;
   brandNames: string | null;
   drugClass: string | null;
   bodySystem: string | null;
   formulations: string | null;
+  dosageForms: string | null;
+  section: string | null;
+  nemlCode: string | null;
+  source: string | null;
   chemicalConstituents: string | null;
   pharmacology: string | null;
   commonGenericName: string | null;
@@ -50,6 +60,21 @@ export type PharmaceuticsType = {
   interactiveEffects: string | null;
   renalImpairment: string | null;
   hepaticImpairment: string | null;
+  perioperativeEffects: string | null;
+  pregnancyCategory: string | null;
+  boxedWarnings: string[] | null;
+  fdaIndications: string[] | null;
+  // Chemistry & external identifiers
+  rxcui: string | null;
+  pubchemCid: string | null;
+  molecularFormula: string | null;
+  molecularWeight: string | null;
+  iupacName: string | null;
+  // Provenance / canonical mapping
+  ingredients: string[] | null;
+  fieldProvenance: Record<string, string> | null;
+  sources: string[] | null;
+  aliasResolutions: Array<Record<string, unknown>> | null;
   // Timestamps
   createdAt: string;
   updatedAt: string;
@@ -74,6 +99,10 @@ export type GenericProductType = {
   strength: string | null;
   /** GP base UOM business code; used when creating a commercial item. */
   uomCode: string | null;
+  source: string | null;
+  strengthValue: string | null;
+  strengthUnit: string | null;
+  components: DrugComponentType[];
   generalUse: string | null;
   adultDosage: string | null;
   pediatricDosage: string | null;
@@ -100,8 +129,11 @@ export type GenericDrugType = {
   /** Compatibility projections derived from classifications; not stored columns. */
   genericClass: string | null;
   pharmaceuticalClass: string | null;
-  emdexCode: string | null;
+  atcCode: string | null;
   source: string | null;
+  profileType: string | null;
+  provenanceSource: string[] | null;
+  ingredients: DrugComponentType[];
   classifications: DrugClassificationType[];
   createdAt: string;
   updatedAt: string;
@@ -111,6 +143,19 @@ export type GenericDrugType = {
 export type DrugComponentType = {
   id: string;
   name: string;
+  unii: string | null;
+  cas: string | null;
+  inchikey: string | null;
+  pubchemCid: string | null;
+  molecularFormula: string | null;
+  molecularWeight: string | null;
+  iupacName: string | null;
+  canonicalSmiles: string | null;
+  substanceType: string | null;
+  synonyms: string[] | null;
+  taxonomy: Record<string, unknown> | null;
+  provenanceSource: string[] | null;
+  provenance: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
@@ -145,6 +190,20 @@ export type ManufacturerType = {
   email: string | null;
   website: string | null;
   address: string | null;
+  normalizedName: string | null;
+  aliases: string[] | null;
+  applicantIds: string[] | null;
+  manufacturerIds: string[] | null;
+  mergedCodes: string[] | null;
+  nProducts: number | null;
+  isManufacturer: boolean | null;
+  isApplicant: boolean | null;
+  nafdacSources: string | null;
+  seedCode: string | null;
+  seedName: string | null;
+  seedMatchMethod: string | null;
+  distributor: string[] | null;
+  sources: string[] | null;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;

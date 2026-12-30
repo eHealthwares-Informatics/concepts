@@ -26,6 +26,9 @@ const formulations_service_1 = require("./services/formulations.service");
 const dosage_forms_service_1 = require("./services/dosage-forms.service");
 const manufacturers_service_1 = require("./services/manufacturers.service");
 const drug_classifications_service_1 = require("./services/drug-classifications.service");
+const clinical_guidelines_service_1 = require("./services/clinical-guidelines.service");
+const clinical_guidelines_controller_1 = require("./controllers/clinical-guidelines.controller");
+const entities_2 = require("./entities");
 const drug_seeder_1 = require("./seeders/drug.seeder");
 const seed_drug_command_1 = require("./commands/seed-drug.command");
 let DrugsModule = class DrugsModule {
@@ -43,6 +46,10 @@ exports.DrugsModule = DrugsModule = __decorate([
                 entities_1.FormulationEntity,
                 entities_1.DosageFormEntity,
                 entities_1.ManufacturerEntity,
+                entities_2.ClinicalGuidelineEntity,
+                entities_2.GuidelineDrugLineEntity,
+                entities_2.GuidelineDrugLineMatchEntity,
+                entities_2.GuidelineEvidenceEntity,
             ]),
         ],
         controllers: [
@@ -54,6 +61,7 @@ exports.DrugsModule = DrugsModule = __decorate([
             dosage_forms_controller_1.DosageFormsController,
             manufacturers_controller_1.ManufacturersController,
             drug_classifications_controller_1.DrugClassificationsController,
+            clinical_guidelines_controller_1.ClinicalGuidelinesController,
         ],
         providers: [
             pharmaceutics_service_1.PharmaceuticsService,
@@ -64,6 +72,7 @@ exports.DrugsModule = DrugsModule = __decorate([
             dosage_forms_service_1.DosageFormsService,
             manufacturers_service_1.ManufacturersService,
             drug_classifications_service_1.DrugClassificationsService,
+            clinical_guidelines_service_1.ClinicalGuidelinesService,
             drug_seeder_1.DrugSeederService,
             seed_drug_command_1.SeedDrugCommand,
         ],
@@ -76,6 +85,7 @@ exports.DrugsModule = DrugsModule = __decorate([
             dosage_forms_service_1.DosageFormsService,
             manufacturers_service_1.ManufacturersService,
             drug_classifications_service_1.DrugClassificationsService,
+            clinical_guidelines_service_1.ClinicalGuidelinesService,
             drug_seeder_1.DrugSeederService,
         ],
     })

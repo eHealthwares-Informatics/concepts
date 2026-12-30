@@ -31,6 +31,16 @@ export declare class ConceptsController {
         };
         meta: any;
     }>;
+    suggest(concept: string, term?: string, limit?: string): Promise<{
+        data: {
+            id: string;
+            concept: import("../../common/enums/concept.enum").CodingConcept;
+            code: string;
+            name: string;
+            shortName: string | null;
+            longName: string | null;
+        }[];
+    }>;
     searchConcept(concept: string, conceptCode: string, metadata?: string): Promise<{
         data: {
             metadata?: Record<string, any> | undefined;

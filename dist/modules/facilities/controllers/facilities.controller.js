@@ -29,8 +29,8 @@ let FacilitiesController = class FacilitiesController {
     async getByCode(code) {
         return { data: await this.facilitiesService.getByCode(code) };
     }
-    async listStates() {
-        return { data: await this.facilitiesService.getStates() };
+    async listStates(country) {
+        return { data: await this.facilitiesService.getStates(country) };
     }
     async nearby(lat, lng, radius, limit) {
         return {
@@ -173,11 +173,13 @@ __decorate([
     (0, common_1.Get)('states'),
     (0, swagger_1.ApiOperation)({
         summary: 'List all states',
-        description: 'Retrieve all state reference data.',
+        description: 'Retrieve state reference data. Optional `country` narrows to one ISO alpha-2 country code (e.g. `?country=NG`).',
     }),
+    (0, swagger_1.ApiQuery)({ name: 'country', required: false, description: 'ISO alpha-2 country code (e.g. NG)' }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Array of states' }),
+    __param(0, (0, common_1.Query)('country')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", Promise)
 ], FacilitiesController.prototype, "listStates", null);
 __decorate([

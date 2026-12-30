@@ -111,8 +111,18 @@ let FacilitiesService = class FacilitiesService {
         }
         return facility;
     }
-    async getStates() {
-        return this.stateRepository.find({ order: { code: 'ASC' } });
+    async getStates(countryCode) {
+        if (!countryCode) {
+            return this.stateRepository.find({ order: { code: 'ASC' } });
+        }
+        const normalized = countryCode.toUpperCase();
+        return this.stateRepository.find({
+            where: [
+                { countryCode: normalized },
+                ...(normalized === 'NG' ? [{ countryCode: (0, typeorm_2.IsNull)() }] : []),
+            ],
+            order: { code: 'ASC' },
+        });
     }
     async findNearby(lat, lng, radiusKm, limit) {
         const hav = (latExpr, lngExpr) => `(6371 * acos(least(1.0, greatest(-1.0,

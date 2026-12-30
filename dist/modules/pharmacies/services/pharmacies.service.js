@@ -112,8 +112,13 @@ let PharmaciesService = class PharmaciesService {
             throw new common_1.NotFoundException('Pharmacy not found');
         return toPharmacyType(row);
     }
-    async findNearby(lat, lng, radiusKm, limit) {
-        const rows = await this.pharmacyRepo
+    async findNearby(lat, lng, radiusKm, limit, searchQuery) {
+        const distanceExpr = `(6371 * acos(least(1.0, greatest(-1.0,
+          cos(radians(:plat)) * cos(radians("settlementY"::double precision))
+          * cos(radians("settlementX"::double precision) - radians(:plng))
+          + sin(radians(:plat)) * sin(radians("settlementY"::double precision))
+        ))))`;
+        const qb = this.pharmacyRepo
             .createQueryBuilder('pharmacy')
             .leftJoin('pharmacy.lga', 'l')
             .leftJoin('pharmacy.areaLocality', 'a')
@@ -130,20 +135,21 @@ let PharmaciesService = class PharmaciesService {
             .addSelect('pharmacy."wardName"', 'ward_name')
             .addSelect('l.name', 'lga_name')
             .addSelect('a.name', 'area_name')
-            .addSelect(`(6371 * acos(least(1.0, greatest(-1.0,
-          cos(radians(:plat)) * cos(radians("settlementY"::double precision))
-          * cos(radians("settlementX"::double precision) - radians(:plng))
-          + sin(radians(:plat)) * sin(radians("settlementY"::double precision))
-        ))))`, 'distance_km')
+            .addSelect(distanceExpr, 'distance_km')
             .setParameter('plat', lat)
             .setParameter('plng', lng)
             .andWhere("pharmacy.\"settlementY\" ~ '^[0-9]+(\\.[0-9]+)?$'")
             .andWhere("pharmacy.\"settlementX\" ~ '^[0-9]+(\\.[0-9]+)?$'")
+            .andWhere(`${distanceExpr} <= :radius`, { radius: radiusKm });
+        const search = searchQuery?.trim();
+        if (search) {
+            qb.andWhere('(pharmacy.premisesName ILIKE :s OR pharmacy.premisesAddress ILIKE :s OR pharmacy.pharmacist ILIKE :s)', { s: `%${search}%` });
+        }
+        const rows = await qb
             .orderBy('distance_km', 'ASC')
             .limit(limit)
             .getRawMany();
-        return rows
-            .map((r) => ({
+        return rows.map((r) => ({
             id: String(r.id),
             premisesId: String(r.premisesId),
             premisesName: r.premisesName != null ? String(r.premisesName) : null,
@@ -158,8 +164,7 @@ let PharmaciesService = class PharmaciesService {
             lgaName: r.lga_name != null ? String(r.lga_name) : null,
             wardName: r.ward_name != null ? String(r.ward_name) : null,
             areaName: r.area_name != null ? String(r.area_name) : null,
-        }))
-            .filter((r) => r.distanceKm <= radiusKm);
+        }));
     }
     async nearby(id, limit = 50) {
         const pharmacy = await this.pharmacyRepo.findOne({

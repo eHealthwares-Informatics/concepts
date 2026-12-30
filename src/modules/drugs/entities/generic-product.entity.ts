@@ -17,6 +17,7 @@ import { ManufacturerEntity } from './manufacturer.entity';
 import { GenericDrugEntity } from './generic-drug.entity';
 import { ClinicalGuidelineEntity } from './clinical-guideline.entity';
 import { DrugClassificationEntity } from './drug-classification.entity';
+import { DrugComponentEntity } from './drug-component.entity';
 
 /**
  * Generic product entity — a specific drug product/formulation.
@@ -68,6 +69,28 @@ export class GenericProductEntity {
   /** Prescription required flag. */
   @Column({ name: 'is_prescription_required', type: 'boolean', default: false })
   isPrescriptionRequired!: boolean;
+
+  /** Source dataset / provenance label for this product mapping. */
+  @Column({ type: 'text', nullable: true })
+  source!: string | null;
+
+  /** Structured strength from canonical product data. */
+  @Column({ name: 'strength_value', type: 'text', nullable: true })
+  strengthValue!: string | null;
+
+  @Column({ name: 'strength_unit', type: 'text', nullable: true })
+  strengthUnit!: string | null;
+
+  // ── Components (active ingredients) ────────────────────────────────────
+
+  /** Active ingredients / components linked to this product. */
+  @ManyToMany(() => DrugComponentEntity, (dc) => dc.genericProducts)
+  @JoinTable({
+    name: 'generic_product_components',
+    joinColumn: { name: 'generic_product_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'drug_component_id', referencedColumnName: 'id' },
+  })
+  components!: DrugComponentEntity[];
 
   // ── Relation to Pharmaceutics (monograph) ──────────────────────────────
 

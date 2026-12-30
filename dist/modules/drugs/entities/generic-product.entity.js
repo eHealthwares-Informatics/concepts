@@ -16,34 +16,32 @@ const formulation_entity_1 = require("./formulation.entity");
 const dosage_form_entity_1 = require("./dosage-form.entity");
 const manufacturer_entity_1 = require("./manufacturer.entity");
 const generic_drug_entity_1 = require("./generic-drug.entity");
+const clinical_guideline_entity_1 = require("./clinical-guideline.entity");
 const drug_classification_entity_1 = require("./drug-classification.entity");
+const drug_component_entity_1 = require("./drug-component.entity");
 let GenericProductEntity = class GenericProductEntity {
     id;
     code;
     name;
-    therapeuticClass;
-    pharmaceuticalClass;
     dosageForm;
     strength;
-    generalUse;
-    adultDosage;
-    pediatricDosage;
-    appendixDosages;
     emdexCode;
     atcCode;
     ndfGenericCode;
-    therapeuticCategoryCodes;
-    pharmaceuticalCategoryCodes;
-    ndfCategoryCodes;
-    emdexCategoryCodes;
+    itemCategoryCode;
+    uomCode;
     isPrescriptionRequired;
-    isControlledSubstance;
+    source;
+    strengthValue;
+    strengthUnit;
+    components;
     pharmaceutics;
     formulation;
     dosageFormRef;
     manufacturer;
     genericDrug;
     classifications;
+    guidelines;
     createdAt;
     updatedAt;
     deletedAt;
@@ -62,14 +60,6 @@ __decorate([
     __metadata("design:type", String)
 ], GenericProductEntity.prototype, "name", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'therapeutic_class', type: 'text', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "therapeuticClass", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'pharmaceutical_class', type: 'text', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "pharmaceuticalClass", void 0);
-__decorate([
     (0, typeorm_1.Column)({ name: 'dosage_form', type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], GenericProductEntity.prototype, "dosageForm", void 0);
@@ -77,22 +67,6 @@ __decorate([
     (0, typeorm_1.Column)({ type: 'text', nullable: true }),
     __metadata("design:type", Object)
 ], GenericProductEntity.prototype, "strength", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'general_use', type: 'text', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "generalUse", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'adult_dosage', type: 'text', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "adultDosage", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'pediatric_dosage', type: 'text', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "pediatricDosage", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'appendix_dosages', type: 'text', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "appendixDosages", void 0);
 __decorate([
     (0, typeorm_1.Column)({ name: 'emdex_code', type: 'text', nullable: true }),
     __metadata("design:type", Object)
@@ -106,29 +80,38 @@ __decorate([
     __metadata("design:type", Object)
 ], GenericProductEntity.prototype, "ndfGenericCode", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'therapeutic_category_codes', type: 'simple-array', nullable: true }),
+    (0, typeorm_1.Column)({ name: 'item_category_code', type: 'text', nullable: true }),
     __metadata("design:type", Object)
-], GenericProductEntity.prototype, "therapeuticCategoryCodes", void 0);
+], GenericProductEntity.prototype, "itemCategoryCode", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'pharmaceutical_category_codes', type: 'simple-array', nullable: true }),
+    (0, typeorm_1.Column)({ name: 'uom_code', type: 'text', nullable: true }),
     __metadata("design:type", Object)
-], GenericProductEntity.prototype, "pharmaceuticalCategoryCodes", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'ndf_category_codes', type: 'simple-array', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "ndfCategoryCodes", void 0);
-__decorate([
-    (0, typeorm_1.Column)({ name: 'emdex_category_codes', type: 'simple-array', nullable: true }),
-    __metadata("design:type", Object)
-], GenericProductEntity.prototype, "emdexCategoryCodes", void 0);
+], GenericProductEntity.prototype, "uomCode", void 0);
 __decorate([
     (0, typeorm_1.Column)({ name: 'is_prescription_required', type: 'boolean', default: false }),
     __metadata("design:type", Boolean)
 ], GenericProductEntity.prototype, "isPrescriptionRequired", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'is_controlled_substance', type: 'boolean', default: false }),
-    __metadata("design:type", Boolean)
-], GenericProductEntity.prototype, "isControlledSubstance", void 0);
+    (0, typeorm_1.Column)({ type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], GenericProductEntity.prototype, "source", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'strength_value', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], GenericProductEntity.prototype, "strengthValue", void 0);
+__decorate([
+    (0, typeorm_1.Column)({ name: 'strength_unit', type: 'text', nullable: true }),
+    __metadata("design:type", Object)
+], GenericProductEntity.prototype, "strengthUnit", void 0);
+__decorate([
+    (0, typeorm_1.ManyToMany)(() => drug_component_entity_1.DrugComponentEntity, (dc) => dc.genericProducts),
+    (0, typeorm_1.JoinTable)({
+        name: 'generic_product_components',
+        joinColumn: { name: 'generic_product_id', referencedColumnName: 'id' },
+        inverseJoinColumn: { name: 'drug_component_id', referencedColumnName: 'id' },
+    }),
+    __metadata("design:type", Array)
+], GenericProductEntity.prototype, "components", void 0);
 __decorate([
     (0, typeorm_1.ManyToOne)(() => pharmaceutics_entity_1.PharmaceuticsEntity, (p) => p.genericProducts, {
         nullable: true,
@@ -173,6 +156,10 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], GenericProductEntity.prototype, "classifications", void 0);
+__decorate([
+    (0, typeorm_1.ManyToMany)(() => clinical_guideline_entity_1.ClinicalGuidelineEntity, (g) => g.genericProducts, { lazy: true }),
+    __metadata("design:type", Array)
+], GenericProductEntity.prototype, "guidelines", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)({ name: 'created_at' }),
     __metadata("design:type", Date)

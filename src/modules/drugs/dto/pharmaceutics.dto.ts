@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { IsArray, IsBoolean, IsInt, IsObject, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
 
 export class ListPharmaceuticsDto {
   @ApiPropertyOptional({ default: 1 })
@@ -39,6 +39,36 @@ export class CreatePharmaceuticsDto {
   @ApiPropertyOptional()
   @IsOptional()
   @IsString()
+  emdexCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  pnCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  genericKey?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  genericCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  genericName?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  genericResolution?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
   clinicalName?: string;
 
   @ApiPropertyOptional()
@@ -60,6 +90,26 @@ export class CreatePharmaceuticsDto {
   @IsOptional()
   @IsString()
   formulations?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  dosageForms?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  section?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  nemlCode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  source?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -262,6 +312,79 @@ export class CreatePharmaceuticsDto {
   @IsOptional()
   @IsString()
   hepaticImpairment?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  perioperativeEffects?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  pregnancyCategory?: string;
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  boxedWarnings?: string[];
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  fdaIndications?: string[];
+
+  // ── Chemistry & external identifiers ───────────────────────────────────
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  rxcui?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  pubchemCid?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  molecularFormula?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  molecularWeight?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  iupacName?: string;
+
+  // ── Provenance / canonical mapping ─────────────────────────────────────
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  ingredients?: string[];
+
+  @ApiPropertyOptional({ type: Object })
+  @IsOptional()
+  @IsObject()
+  fieldProvenance?: Record<string, string>;
+
+  @ApiPropertyOptional({ type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  sources?: string[];
+
+  @ApiPropertyOptional({ type: [Object] })
+  @IsOptional()
+  @IsArray()
+  aliasResolutions?: Array<Record<string, unknown>>;
 
   // ── Relations ──────────────────────────────────────────────────────────
 

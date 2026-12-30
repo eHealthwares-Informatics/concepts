@@ -16,7 +16,7 @@ export declare class FacilitiesController {
     getByCode(code: string): Promise<{
         data: FacilityEntity;
     }>;
-    listStates(): Promise<{
+    listStates(country?: string): Promise<{
         data: import("../entities").StateEntity[];
     }>;
     nearby(lat: string, lng: string, radius?: string, limit?: string): Promise<{

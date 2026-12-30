@@ -16,6 +16,7 @@ let StateEntity = class StateEntity {
     id;
     code;
     name;
+    countryCode;
     createdAt;
     updatedAt;
 };
@@ -35,6 +36,16 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'State name', default: '' }),
     __metadata("design:type", String)
 ], StateEntity.prototype, "name", void 0);
+__decorate([
+    (0, typeorm_1.Index)(),
+    (0, typeorm_1.Column)('varchar', { name: 'country_code', length: 10, nullable: true }),
+    (0, swagger_1.ApiProperty)({
+        description: 'ISO 3166-1 alpha-2 country code (e.g. NG)',
+        example: 'NG',
+        nullable: true,
+    }),
+    __metadata("design:type", Object)
+], StateEntity.prototype, "countryCode", void 0);
 __decorate([
     (0, typeorm_1.CreateDateColumn)(),
     (0, swagger_1.ApiProperty)({ description: 'Created timestamp' }),

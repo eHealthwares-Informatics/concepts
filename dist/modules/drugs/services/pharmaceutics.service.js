@@ -12,7 +12,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.PharmaceuticsService = void 0;
+exports.PharmaceuticsService = exports.toPharmaceuticsType = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
 const typeorm_2 = require("typeorm");
@@ -21,11 +21,21 @@ function toPharmaceuticsType(e) {
     return {
         id: e.id,
         code: e.code,
+        emdexCode: e.emdexCode ?? null,
+        pnCode: e.pnCode ?? null,
+        genericKey: e.genericKey ?? null,
+        genericCode: e.genericCode ?? null,
+        genericName: e.genericName ?? null,
+        genericResolution: e.genericResolution ?? null,
         clinicalName: e.clinicalName,
         brandNames: e.brandNames,
         drugClass: e.drugClass,
         bodySystem: e.bodySystem,
         formulations: e.formulations,
+        dosageForms: e.dosageForms ?? null,
+        section: e.section ?? null,
+        nemlCode: e.nemlCode ?? null,
+        source: e.source ?? null,
         chemicalConstituents: e.chemicalConstituents,
         pharmacology: e.pharmacology,
         commonGenericName: e.commonGenericName,
@@ -40,6 +50,7 @@ function toPharmaceuticsType(e) {
         foodInteractions: e.foodInteractions,
         traditionalMedicineEffects: e.traditionalMedicineEffects,
         dosage: e.dosage,
+        appendixDosages: e.appendixDosages,
         dosePerAgeRange: e.dosePerAgeRange,
         dosePerWeightRange: e.dosePerWeightRange,
         missedDose: e.missedDose,
@@ -63,11 +74,25 @@ function toPharmaceuticsType(e) {
         interactiveEffects: e.interactiveEffects,
         renalImpairment: e.renalImpairment,
         hepaticImpairment: e.hepaticImpairment,
+        perioperativeEffects: e.perioperativeEffects ?? null,
+        pregnancyCategory: e.pregnancyCategory ?? null,
+        boxedWarnings: e.boxedWarnings ?? null,
+        fdaIndications: e.fdaIndications ?? null,
+        rxcui: e.rxcui ?? null,
+        pubchemCid: e.pubchemCid ?? null,
+        molecularFormula: e.molecularFormula ?? null,
+        molecularWeight: e.molecularWeight ?? null,
+        iupacName: e.iupacName ?? null,
+        ingredients: e.ingredients ?? null,
+        fieldProvenance: e.fieldProvenance ?? null,
+        sources: e.sources ?? null,
+        aliasResolutions: e.aliasResolutions ?? null,
         createdAt: e.createdAt.toISOString(),
         updatedAt: e.updatedAt.toISOString(),
         deletedAt: e.deletedAt ? e.deletedAt.toISOString() : null,
     };
 }
+exports.toPharmaceuticsType = toPharmaceuticsType;
 let PharmaceuticsService = class PharmaceuticsService {
     pharmaceuticsRepository;
     drugComponentRepository;
@@ -115,11 +140,21 @@ let PharmaceuticsService = class PharmaceuticsService {
         const drugComponents = await this.resolveDrugComponents(payload.drugComponentIds);
         const entity = this.pharmaceuticsRepository.create({
             code: payload.code,
+            emdexCode: payload.emdexCode ?? null,
+            pnCode: payload.pnCode ?? null,
+            genericKey: payload.genericKey ?? null,
+            genericCode: payload.genericCode ?? null,
+            genericName: payload.genericName ?? null,
+            genericResolution: payload.genericResolution ?? null,
             clinicalName: payload.clinicalName ?? null,
             brandNames: payload.brandNames ?? null,
             drugClass: payload.drugClass ?? null,
             bodySystem: payload.bodySystem ?? null,
             formulations: payload.formulations ?? null,
+            dosageForms: payload.dosageForms ?? null,
+            section: payload.section ?? null,
+            nemlCode: payload.nemlCode ?? null,
+            source: payload.source ?? null,
             chemicalConstituents: payload.chemicalConstituents ?? null,
             pharmacology: payload.pharmacology ?? null,
             commonGenericName: payload.commonGenericName ?? null,
@@ -134,6 +169,7 @@ let PharmaceuticsService = class PharmaceuticsService {
             foodInteractions: payload.foodInteractions ?? null,
             traditionalMedicineEffects: payload.traditionalMedicineEffects ?? null,
             dosage: payload.dosage ?? null,
+            appendixDosages: payload.appendixDosages ?? null,
             dosePerAgeRange: payload.dosePerAgeRange ?? null,
             dosePerWeightRange: payload.dosePerWeightRange ?? null,
             missedDose: payload.missedDose ?? null,
@@ -157,6 +193,19 @@ let PharmaceuticsService = class PharmaceuticsService {
             interactiveEffects: payload.interactiveEffects ?? null,
             renalImpairment: payload.renalImpairment ?? null,
             hepaticImpairment: payload.hepaticImpairment ?? null,
+            perioperativeEffects: payload.perioperativeEffects ?? null,
+            pregnancyCategory: payload.pregnancyCategory ?? null,
+            boxedWarnings: payload.boxedWarnings ?? null,
+            fdaIndications: payload.fdaIndications ?? null,
+            rxcui: payload.rxcui ?? null,
+            pubchemCid: payload.pubchemCid ?? null,
+            molecularFormula: payload.molecularFormula ?? null,
+            molecularWeight: payload.molecularWeight ?? null,
+            iupacName: payload.iupacName ?? null,
+            ingredients: payload.ingredients ?? null,
+            fieldProvenance: payload.fieldProvenance ?? null,
+            sources: payload.sources ?? null,
+            aliasResolutions: payload.aliasResolutions ?? null,
             drugComponents,
         });
         const saved = await this.pharmaceuticsRepository.save(entity);
@@ -182,18 +231,23 @@ let PharmaceuticsService = class PharmaceuticsService {
             item.code = payload.code;
         }
         const nullableFields = [
+            'emdexCode', 'pnCode', 'genericKey', 'genericCode', 'genericName', 'genericResolution',
             'clinicalName', 'brandNames', 'drugClass', 'bodySystem', 'formulations',
+            'dosageForms', 'section', 'nemlCode', 'source',
             'chemicalConstituents', 'pharmacology', 'commonGenericName',
             'indications', 'contraindications', 'precautions', 'warnings',
             'mechanismOfAction', 'adverseEffects', 'drugInteractions',
             'ivIncompatibilities', 'foodInteractions', 'traditionalMedicineEffects',
-            'dosage', 'dosePerAgeRange', 'dosePerWeightRange', 'missedDose',
+            'dosage', 'appendixDosages', 'dosePerAgeRange', 'dosePerWeightRange', 'missedDose',
             'bodyWeightAndAge', 'physiologicalVariables', 'pharmacokineticVariables',
             'diseaseVariables', 'environmentalVariables', 'extremesOfAge', 'intercurrentIllness',
             'adherenceInfo', 'prescriptionReasons', 'recommendations', 'generalDrugUse',
             'patientCounseling', 'nursingConsiderations', 'recommendedLabel',
             'pregnancyEffects', 'breastfeedingEffects', 'interactiveEffects',
-            'renalImpairment', 'hepaticImpairment',
+            'renalImpairment', 'hepaticImpairment', 'perioperativeEffects', 'pregnancyCategory',
+            'boxedWarnings', 'fdaIndications', 'rxcui', 'pubchemCid',
+            'molecularFormula', 'molecularWeight', 'iupacName',
+            'ingredients', 'fieldProvenance', 'sources', 'aliasResolutions',
         ];
         for (const field of nullableFields) {
             if (payload[field] !== undefined) {

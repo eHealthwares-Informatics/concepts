@@ -34,9 +34,9 @@ let PharmaciesController = class PharmaciesController {
             meta: { page: result.page, limit: result.limit, total: result.total },
         };
     }
-    async nearbyCoordinates(lat, lng, radius, limit) {
+    async nearbyCoordinates(lat, lng, radius, limit, search) {
         return {
-            data: await this.pharmaciesService.findNearby(Number(lat), Number(lng), Number(radius || 25), Math.min(Math.max(Number(limit || 20), 1), 100)),
+            data: await this.pharmaciesService.findNearby(Number(lat), Number(lng), Number(radius || 25), Math.min(Math.max(Number(limit || 20), 1), 100), search),
         };
     }
     async nearby(pharmacyId, limit) {
@@ -75,13 +75,19 @@ __decorate([
     (0, swagger_1.ApiQuery)({ name: 'lng', required: true, type: Number }),
     (0, swagger_1.ApiQuery)({ name: 'radius', required: false, type: Number, description: 'Radius in km (default 25)' }),
     (0, swagger_1.ApiQuery)({ name: 'limit', required: false, type: Number, description: 'Max rows (default 20, max 100)' }),
+    (0, swagger_1.ApiQuery)({
+        name: 'search',
+        required: false,
+        description: 'Free-text filter over premises name, address and pharmacist',
+    }),
     (0, swagger_1.ApiResponse)({ status: 200, description: 'Array of nearby pharmacies with distanceKm' }),
     __param(0, (0, common_1.Query)('lat')),
     __param(1, (0, common_1.Query)('lng')),
     __param(2, (0, common_1.Query)('radius')),
     __param(3, (0, common_1.Query)('limit')),
+    __param(4, (0, common_1.Query)('search')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, String, String, String]),
+    __metadata("design:paramtypes", [String, String, String, String, String]),
     __metadata("design:returntype", Promise)
 ], PharmaciesController.prototype, "nearbyCoordinates", null);
 __decorate([

@@ -14,6 +14,7 @@ import {
 } from 'typeorm';
 import { GenericDrugEntity } from './generic-drug.entity';
 import { GenericProductEntity } from './generic-product.entity';
+import { DrugClassificationEntity } from './drug-classification.entity';
 import { GuidelineEvidenceEntity } from './guideline-evidence.entity';
 
 /**
@@ -190,3 +191,101 @@ export class GuidelineDrugLineEntity {
   @DeleteDateColumn({ name: 'deleted_at', nullable: true })
   deletedAt!: Date | null;
 }
+
+/**
+ * A single resolved drug mention match for one clinical guideline drug line.
+ * Delimited code columns on the source expand into the three join tables below
+ * via the seed importer's joinRelations (no uuid[] columns on this entity).
+ */
+@Entity('clinical_guideline_drug_line_matches')
+@Index(['lineId'])
+export class GuidelineDrugLineMatchEntity {
+  @PrimaryGeneratedColumn('uuid')
+  id!: string;
+
+  @Column({ name: 'guideline_slug', type: 'text', nullable: true })
+  guidelineSlug!: string | null;
+
+  @Column({ name: 'condition_name', type: 'text', nullable: true })
+  conditionName!: string | null;
+
+  @Column({ name: 'line_id', type: 'uuid', nullable: true })
+  lineId!: string | null;
+
+  @ManyToOne(() => GuidelineDrugLineEntity, { nullable: true, onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'line_id' })
+  line!: GuidelineDrugLineEntity | null;
+
+  @Column({ type: 'text', nullable: true })
+  indication!: string | null;
+
+  @Column({ name: 'mention_index', type: 'int', nullable: true })
+  mentionIndex!: number | null;
+
+  @Column({ name: 'mention_text', type: 'text', nullable: true })
+  mentionText!: string | null;
+
+  @Column({ name: 'raw_text', type: 'text', nullable: true })
+  rawText!: string | null;
+
+  @Column({ name: 'match_type', type: 'text', nullable: true })
+  matchType!: string | null;
+
+  @Column({ name: 'mapping_status', type: 'text', default: 'unmapped' })
+  mappingStatus!: string;
+
+  @Column({ type: 'text', nullable: true })
+  confidence!: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  rationale!: string | null;
+
+  @Column({ type: 'text', nullable: true })
+  model!: string | null;
+
+  @Column({ name: 'non_drug', type: 'boolean', default: false })
+  nonDrug!: boolean;
+
+  @Column({ name: 'review_decision', type: 'text', nullable: true })
+  reviewDecision!: string | null;
+
+  @Column({ name: 'reviewed_by', type: 'text', nullable: true })
+  reviewedBy!: string | null;
+
+  @Column({ name: 'reviewed_at', type: 'timestamptz', nullable: true })
+  reviewedAt!: Date | null;
+
+  @ManyToMany(() => GenericDrugEntity, { lazy: true })
+  @JoinTable({
+    name: 'clinical_guideline_drug_line_match_generic_drugs',
+    joinColumn: { name: 'match_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'generic_drug_id', referencedColumnName: 'id' },
+  })
+  genericDrugs!: GenericDrugEntity[];
+
+  @ManyToMany(() => GenericProductEntity, { lazy: true })
+  @JoinTable({
+    name: 'clinical_guideline_drug_line_match_generic_products',
+    joinColumn: { name: 'match_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'generic_product_id', referencedColumnName: 'id' },
+  })
+  genericProducts!: GenericProductEntity[];
+
+  @ManyToMany(() => DrugClassificationEntity, { lazy: true })
+  @JoinTable({
+    name: 'clinical_guideline_drug_line_match_drug_classifications',
+    joinColumn: { name: 'match_id', referencedColumnName: 'id' },
+    inverseJoinColumn: { name: 'drug_classification_id', referencedColumnName: 'id' },
+  })
+  drugClassifications!: DrugClassificationEntity[];
+
+  @CreateDateColumn({ name: 'created_at' })
+  createdAt!: Date;
+
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt!: Date;
+
+  @DeleteDateColumn({ name: 'deleted_at', nullable: true })
+  deletedAt!: Date | null;
+}
+
